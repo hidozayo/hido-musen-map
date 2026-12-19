@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#17191c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="ヒド無線MAP">
-<title>ヒド無線MAP Ver.2.4</title>
+<title>ヒド無線MAP Ver.2.4.1</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans',Meiryo,sans-serif;color:#15263b;background:#eef2f5;font-size:16px}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.5;cursor:default}header{background:#15263b;color:white;padding:calc(15px + env(safe-area-inset-top)) 18px 17px}header .inner{max-width:650px;margin:auto;display:flex;justify-content:space-between;align-items:center}h1{font-size:23px;margin:0;letter-spacing:.03em}.ver{font-size:12px;color:#bdcbd8}main{max-width:650px;margin:auto;padding:13px 12px 115px}.panel{background:white;border:1px solid #dce4ea;border-radius:15px;padding:14px;margin:0 0 12px;box-shadow:0 2px 8px #15263b08}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#fff;border:1px solid #dce4ea;border-radius:14px;padding:13px}.stat span{display:block;color:#566879;font-size:13px}.stat strong{font-size:30px;font-variant-numeric:tabular-nums}.stat small{font-size:14px;margin-left:4px}.record{border:0;border-radius:14px;background:#146a48;color:white;width:100%;min-height:76px;font-weight:800;font-size:23px;box-shadow:0 4px 0 #0b4b33}.record small{display:block;font-size:12px;font-weight:500;margin-top:5px}.sub{font-size:12px;color:#5d6b79;line-height:1.6;margin:9px 0 0}.status{font-size:13px;line-height:1.6;margin-top:10px;white-space:pre-wrap}.status.error{color:#b42318}.status.ok{color:#146a48}h2{font-size:16px;margin:0 0 11px}.map-panel{padding:0;overflow:hidden}.map-head{padding:12px 13px;display:flex;align-items:center;justify-content:space-between;gap:8px}.map-head h2{margin:0}#map{height:310px;background:#e2e9ec;z-index:0}.map-note{font-size:11px;padding:8px 12px;color:#566879;line-height:1.5}.btn{border:1px solid #cbd6df;color:#15263b;background:white;border-radius:9px;padding:9px 12px;font-size:13px;font-weight:650;min-height:40px}.btn.danger{color:#b42318}.btn.primary{background:#15263b;color:white;border-color:#15263b}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}label{font-size:12px;color:#566879;display:block}select,input[type=date]{width:100%;border:1px solid #cbd6df;border-radius:8px;padding:8px;background:#fff;color:#15263b;min-height:42px;margin-top:4px}.entry{padding:11px 0;border-top:1px solid #e2e8ed;display:flex;gap:9px;align-items:center}.entry-main{flex:1;min-width:0}.entry strong{font-size:15px}.entry small{display:block;color:#566879;font-size:12px;line-height:1.55}.entry button{flex:none}.empty{padding:18px 0;color:#6b7785;font-size:14px;text-align:center}.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #dce4ea;padding:7px 10px calc(8px + env(safe-area-inset-bottom));z-index:1000}.tab-inner{max-width:650px;margin:auto;display:flex;gap:6px}.tab{flex:1;border:0;background:white;color:#5a6b7a;border-radius:9px;min-height:48px;font-size:12px;font-weight:700}.tab span{display:block;font-size:18px}.tab.active{background:#e8f2ed;color:#146a48}.hidden{display:none!important}.notice{font-size:13px;line-height:1.65;background:#f1f5f8;border-radius:9px;padding:10px;margin:8px 0}.barrow{display:grid;grid-template-columns:68px 1fr 30px;align-items:center;gap:8px;font-size:12px;margin:8px 0}.track{height:12px;background:#e7edf1;border-radius:5px;overflow:hidden}.fill{height:100%;background:#267e61;border-radius:5px}.legend{display:flex;align-items:center;gap:6px;font-size:12px;color:#566879}.dot{width:10px;height:10px;background:#d94d44;border-radius:50%}.dot.manual{background:#e8a329}.test{color:#805300}.leaflet-popup-content{font-size:13px;line-height:1.5}.file{display:none}a{color:#165b93}#mapFallback{padding:20px;line-height:1.6}button:focus-visible{outline:3px solid #4088c8;outline-offset:2px}
@@ -79,8 +79,17 @@ body.dark .fare-history-details small{color:#b8bec5}
 .sales-table .sales-detail td{border-bottom:1px solid #dce4ea;padding:3px 3px 9px;color:#566879;font-size:11px;text-align:left}
 body.dark .sales-table .sales-detail td{border-color:#383c42;color:#b8bec5}
 .sales-table .sales-main td{border-bottom:0;padding-bottom:2px}
+
+/* 同じアプリ内で公開版を確認・更新する */
+header .inner{gap:8px}
+header h1{font-size:clamp(18px,5.7vw,23px);flex:0 1 auto;white-space:nowrap}
+.header-actions{display:flex;justify-content:flex-end;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.header-actions .ver{white-space:nowrap;font-size:11px}
+.update-button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;min-width:60px;border:1px solid #526376;background:#203347;color:#fff;border-radius:10px;padding:6px 9px;font-size:12px;font-weight:750;white-space:nowrap}
+body.dark .update-button{background:#292d32;border-color:#454a51;color:#f4f5f4}
+.update-button .update-icon{font-size:20px;line-height:1}
 </style></head>
-<body class="dark"><header><div class="inner"><h1>ヒド無線MAP</h1><span class="ver">Ver.2.4 試作版</span></div></header>
+<body class="dark"><header><div class="inner"><h1>ヒド無線MAP</h1><div class="header-actions"><span class="ver">Ver.2.4.1 試作版</span><button type="button" id="updateApp" class="update-button" aria-label="最新版を確認・更新"><span class="update-icon" aria-hidden="true">↻</span><span id="updateLabel">更新</span></button></div></div></header>
 <main>
 <section id="prep">
 <div class="prep-top"><div class="prep-date" id="prepDate"></div><button id="themeToggle" class="btn mode" aria-label="画面の色を切り替え">☀ ライト</button></div>
@@ -205,7 +214,7 @@ function hasFeeBreakdown(t){return !!t&&validFare(t.fare)&&validFare(t.pickupFee
 function validTrip(t){return t&&(t.fare==null||validFare(t.fare))&&((t.pickupFee==null&&t.toll==null)||hasFeeBreakdown(t))&&typeof t.id==='string'&&['GO','流し','乗り場','つけ待ち','自社'].includes(t.method)&&['received','pickup','dropoff','cancelled'].every(k=>t[k]==null||validEvent(t[k]))&&(t.received||t.pickup);}
 function validShift(s){return s&&typeof s.id==='string'&&Number.isFinite(Date.parse(s.start))&&(s.end==null||Number.isFinite(Date.parse(s.end)))&&(s.breakStart==null||Number.isFinite(Date.parse(s.breakStart)))&&(s.breaks===undefined||(Array.isArray(s.breaks)&&s.breaks.every(x=>x&&Number.isFinite(Date.parse(x.start))&&Number.isFinite(Date.parse(x.end)))))&&(s.trips===undefined||(Array.isArray(s.trips)&&s.trips.every(validTrip)))&&(s.currentTrip==null||validTrip(s.currentTrip));}
 function validAll(d){return d&&Array.isArray(d.records)&&d.records.every(valid)&&Array.isArray(d.history)&&d.history.every(validShift)&&(d.active===null||validShift(d.active));}
-try{const raw=localStorage.getItem(DATA_KEY);if(raw){const d=JSON.parse(raw);if(!validAll(d))throw Error('data');records=d.records;activeShift=d.active;shiftHistory=d.history;}}catch(e){storageOK=false;shiftStorageOK=false;msg('Ver.2.4の保存データを読み込めません。上書きは停止しています。','error');alert('保存データを読み込めません。記録を保護するため新規保存を停止しました。');}
+try{const raw=localStorage.getItem(DATA_KEY);if(raw){const d=JSON.parse(raw);if(!validAll(d))throw Error('data');records=d.records;activeShift=d.active;shiftHistory=d.history;}}catch(e){storageOK=false;shiftStorageOK=false;msg('Ver.2.4.1の保存データを読み込めません。上書きは停止しています。','error');alert('保存データを読み込めません。記録を保護するため新規保存を停止しました。');}
 let lastDataRaw=null;try{lastDataRaw=localStorage.getItem(DATA_KEY);}catch(e){storageOK=false;shiftStorageOK=false;}
 function saveAll(next,active,history){if(!storageOK||!shiftStorageOK){alert('保存領域を利用できません。');return false;}try{if(localStorage.getItem(DATA_KEY)!==lastDataRaw){alert('別の画面でデータが更新されています。この画面を再読み込みしてください。');return false;}const raw=JSON.stringify({records:next,active,history});localStorage.setItem(DATA_KEY,raw);lastDataRaw=raw;records=next;activeShift=active;shiftHistory=history;return true;}catch(e){alert('保存できませんでした。空き容量やブラウザ設定を確認してください。');return false;}}
 function saveShift(active,history){return saveAll(records,active,history);}
@@ -264,6 +273,37 @@ $('fareForm').onsubmit=e=>{e.preventDefault();const v=feeValues();if(!v){fareErr
 $('fareLater').onclick=closeFare;$('fareDialog').addEventListener('close',()=>{if(!$('fareDialog').open)fareTarget=null;});$('fareRemove').onclick=()=>{if(confirm('この乗車の運賃・迎車料金・高速道路代を未入力に戻しますか？'))saveFare(null);};
 $('pendingFare').onclick=()=>{const a=activeShift;const t=tripsOf(a).slice().reverse().find(t=>t.dropoff&&!t.cancelled&&!validFare(t.fare));if(t)openFare(a.id,t.id);};
 $('fareCsv').onclick=()=>{if(!storageOK||!shiftStorageOK)return;const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const rows=allShifts().flatMap(a=>tripsOf(a).filter(t=>t.dropoff&&!t.cancelled).map(t=>[fmt(a.start),t.method,t.received?fmt(t.received.time):'',t.pickup?fmt(t.pickup.time):'',fmt(t.dropoff.time),hasFeeBreakdown(t)?t.fare-t.pickupFee:'',hasFeeBreakdown(t)?t.pickupFee:'',t.fare??'',hasFeeBreakdown(t)?t.toll:'',hasFeeBreakdown(t)?t.fare+t.toll:'',hasFeeBreakdown(t)?'入力済み':validFare(t.fare)?'旧記録・内訳不明':'未入力']));download('hido_fares_'+localDay(new Date())+'.csv','\ufeff'+[['乗務出庫日時','営業方法','GO受注日時','乗車日時','降車日時','運賃（迎車除く・税込円）','迎車料金（円）','営収（税込円）','高速道路代（円）','支払総額（円）','入力状態'],...rows].map(r=>r.map(q).join(',')).join('\r\n'),'text/csv;charset=utf-8');};
+const APP_VERSION='2.4.1';
+let updateChecking=false;
+function compareVersions(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return Math.sign(d);}return 0;}
+function updatingBlocked(){return busy||tripBusy||manualMode||$('fareDialog').open;}
+function updateFeedback(text){$('updateLabel').textContent=text;}
+$('updateApp').onclick=async()=>{
+  if(updateChecking)return;
+  if(updatingBlocked()){alert('進行中の記録や入力を完了してから更新してください。');return;}
+  if(!window.isSecureContext||!/^https?:$/.test(window.location.protocol)){alert('公開したページをオンラインで開いてから更新してください。');return;}
+  if(navigator.onLine===false){alert('インターネットに接続してから更新してください。');return;}
+  updateChecking=true;$('updateApp').disabled=true;updateFeedback('確認中');
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),10000);
+  try{
+    // URLのパスとオリジンを変更せず、毎回新しいクエリで古いキャッシュを回避する。
+    const target=new URL(window.location.href);
+    target.hash='';target.searchParams.delete('v');target.searchParams.set('_update',Date.now()+'-'+Math.random().toString(36).slice(2,9));
+    const response=await fetch(target.href,{cache:'no-store',credentials:'same-origin',redirect:'error',signal:controller.signal});
+    if(!response.ok)throw Error('http');
+    const html=await response.text();
+    const m=html.match(/<title>\s*ヒド無線MAP\s+Ver\.([0-9]+(?:\.[0-9]+)*)\s*<\/title>/i);
+    if(!m)throw Error('version');
+    const latest=m[1],difference=compareVersions(latest,APP_VERSION);
+    if(difference<=0){alert(difference===0?'現在の公開版と同じ Ver.'+APP_VERSION+' です。アップロード直後の場合は少し待ってからもう一度確認してください。':'公開ページは現在のアプリより古い Ver.'+latest+' です。公開の更新完了を待ってください。');return;}
+    if(updatingBlocked()){alert('最新版 Ver.'+latest+' を確認しました。記録中の操作を完了してから、もう一度更新してください。');return;}
+    if(!confirm('最新版 Ver.'+latest+' に更新しますか？\n保存済みの営業記録は削除しません。現在の画面は読み込み直します。'))return;
+    updateFeedback('更新中');
+    window.location.replace(target.href);
+  }catch(e){alert('最新版を確認できませんでした。通信環境やGitHubでの公開状況を確認し、もう一度お試しください。');}
+  finally{clearTimeout(timeout);updateChecking=false;$('updateApp').disabled=false;updateFeedback('更新');}
+};
 $('record').disabled=!storageOK;if(!storageOK)$('manual').disabled=true;updateShiftUI();render();showTab(activeShift?'home':'prep');document.addEventListener('visibilitychange',()=>{if(!document.hidden){updateShiftUI();render();}});setInterval(()=>{if(activeShift&&!document.hidden)updateBreakUI();},1000);
 
 </script></body></html>
