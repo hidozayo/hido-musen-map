@@ -1,0 +1,300 @@
+name: Event schedule update
+'on':
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3,9,20 * * *'
+  push:
+    paths:
+      - '.github/workflows/event-update.yml'
+permissions:
+  contents: write
+concurrency:
+  group: event-schedule
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Collect public schedules
+        run: |
+          python -m pip install 'lxml>=5,<7'
+          python - <<'PY'
+          """Collect published event schedules only; no personal or ride data."""
+          from datetime import datetime, timedelta, date, timezone
+          import hashlib, json, re, sys, time, unicodedata, urllib.request
+          from urllib.parse import urljoin, urlparse
+          from pathlib import Path
+          from lxml import html
+          from concurrent.futures import ThreadPoolExecutor
+          
+          JST=timezone(timedelta(hours=9))
+          now=datetime.now(JST)
+          today=date.fromisoformat(sys.argv[1]) if len(sys.argv)>1 else now.date()
+          days=[today+timedelta(days=i) for i in range(4)]
+          first,last=days[0],days[-1]
+          months=sorted({(d.year,d.month) for d in days})
+          out=Path('events.json')
+          def norm(s): return ' '.join(unicodedata.normalize('NFKC',s).split())
+          def txt(el): return norm(el.text_content()) if el is not None else ''
+          def cls(c): return "contains(concat(' ',normalize-space(@class),' '),' "+c+" ')"
+          def select(el,c): return el.xpath('.//*['+cls(c)+']')
+          def field(el,c): return txt(next(iter(select(el,c)),None))
+          def need(x,msg):
+           if not x: raise ValueError(msg)
+           return x
+          def fetch(url):
+           req=urllib.request.Request(url,headers={'User-Agent':'HidoMusenMap/3.0 (personal event calendar; public schedule only)'})
+           with urllib.request.urlopen(req,timeout=22) as r:
+            if r.status!=200: raise ValueError('HTTP '+str(r.status))
+            b=r.read(8_000_001)
+            if len(b)>8_000_000: raise ValueError('page too large')
+            return html.fromstring(b.decode('utf-8','replace'))
+          def hm(s):
+           m=re.search(r'(?:開会・開演|開演|開始(?:時間)?|試合開始)[\s:：】]*(\d{1,2})[:時](\d{2})',norm(s))
+           if not m:return None
+           h,mi=map(int,m.groups())
+           return f'{h:02}:{mi:02}' if h<24 and mi<60 else None
+          def day(y,m,d):
+           try:return date(y,int(m),int(d))
+           except ValueError:return None
+          def event(venue,d,name,start,url,category='コンサート',end=None,identity=None):
+           if d not in days:return None
+           if not start or not name: raise ValueError('開始時刻または催し名未確認')
+           name=norm(name)[:200]
+           h,m=map(int,start.split(':')); duration=None
+           if end:
+            eh,em=map(int,end.split(':'));duration=(eh*60+em-h*60-m)%1440
+           if not duration:duration=180 if category=='スポーツ' else 150
+           key='|'.join([venue,d.isoformat(),norm(identity or name),start])
+           return dict(id='auto-'+hashlib.sha256(key.encode()).hexdigest()[:24],date=d.isoformat(),venue=venue,name=name,start=start,minutes=duration,category=category,endKind='公式終了予定' if end and (eh*60+em-h*60-m)%1440 else '推定',url=url,checked=today.isoformat(),cancelled=False)
+          def add(rows,*a,**kw):
+           try:
+            e=event(*a,**kw)
+            if e:rows.append(e)
+           except ValueError: return False
+           return True
+          def dome(url):
+           rows=[];partial=False
+           for y,m in months:
+            u=f'{url}?date={y}-{m:02}'
+            doc=fetch(u);cards=need(select(doc,'m-link-event__item'),'日程欄未確認')
+            dates=set()
+            for c in cards:
+             dm=re.search(r'(\d+)月(\d+)日',field(c,'m-link-event__dateText'))
+             if not dm:continue
+             d=day(y,*dm.groups())
+             if d not in days:continue
+             dates.add(d)
+             for head in select(c,'m-link-event__head'):
+              name=field(head,'m-link-event__titleText')
+              if name:
+               partial|=not add(rows,'東京ドーム',d,name,hm(field(head,'m-link-event__time')),u,field(head,'m-badge') or 'イベント')
+            if not set(d for d in days if (d.year,d.month)==(y,m))<=dates:partial=True
+           return rows,partial
+          def budokan(url):
+           rows=[];partial=False
+           u=url;covered=False
+           for page in range(1,4):
+            doc=fetch(u);cards=need(select(doc,'ea_card_link'),'日程欄未確認')
+            seen=[]
+            for c in cards:
+             dm=re.search(r'(\d+)/(\d+)',field(c,'ea_date-md'))
+             if not dm:continue
+             m,dd=map(int,dm.groups())
+             y=today.year+(1 if m<today.month else 0)
+             d=day(y,m,dd)
+             if d:seen.append(d)
+             if d not in days:continue
+             times=re.findall(r'(?:開会・開演|開演)[\s:：]*(\d{1,2}):(\d{2})',field(c,'ea_meta'))
+             if not times:partial=True
+             for h,mi in set(times):partial|=not add(rows,'日本武道館',d,field(c,'ea_title'),f'{int(h):02}:{mi}',u,'イベント')
+            if seen and max(seen)>=last:covered=True;break
+            nextlinks=doc.xpath(f'//a[contains(@href,"/event/page/{page+1}/")]/@href')
+            if not nextlinks:break
+            u=urljoin(url,nextlinks[0])
+           return rows,partial or not covered
+          def ariake(url):
+           rows=[];partial=False
+           doc=fetch(url)
+           nav=need(select(doc,'event_tab_menu'),'月一覧未確認')[0]
+           for y,m in months:
+            matches=[a for a in nav.xpath('.//a') if field(a,'year')==str(y) and field(a,'month_number')==str(m)]
+            if not matches:partial=True;continue
+            u=urljoin(url,matches[0].get('href'));page=doc if u.rstrip('/')==url.rstrip('/') else fetch(u)
+            lists=need(select(page,'event_detail_list'),'公演欄未確認')
+            for c in lists[0].xpath('./li'):
+             targets=[]
+             for ma in re.finditer(r'(\d+)\.(\d+)',field(c,'event_day')):
+              d=day(y,*ma.groups())
+              if d in days: targets.append(d)
+             if not targets:continue
+             name=field(c,'sub_title') or field(c,'event_name')
+             td=c.xpath('.//tr[th[contains(.,"公演時間")]]/td')
+             if not td:partial=True;continue
+             times=txt(td[0])
+             for d in targets:
+              pat=rf'(?<!\d){d.month}\.0?{d.day}(?!\d)(.*?)(?=\s+\d{{1,2}}\.\d{{1,2}}\s|$)'
+              mo=re.search(pat,times)
+              span=mo[1] if mo else times if len(targets)==1 and len(re.findall(r'\d+\.\d+',times))<=1 else ''
+              partial|=not add(rows,'有明アリーナ',d,name,hm(span),u)
+           return rows,partial
+          def garden(url):
+           rows=[];partial=False
+           # Official calendar is yearly list: use explicit year and details.
+           for y in sorted({d.year for d in days}):
+            u=f'{url}?n=1&y={y}';doc=fetch(u);lists=need(select(doc,'list_schedule'),'日程欄未確認')
+            for li in lists[0].xpath('./li'):
+             try:d=day(y,field(li,'m'),field(li,'d'))
+             except:continue
+             if d not in days:continue
+             a=li.xpath('./a[@href]')
+             if not a:partial=True;continue
+             detail=urljoin(u,a[0].get('href'))
+             if urlparse(detail).netloc!=urlparse(url).netloc:partial=True;continue
+             try:
+              p=fetch(detail);title=field(p,'eventTitle') or field(li,'title')
+              info=field(p,'data')
+              # Date-qualified sessions only. Multiple sessions can be shown for one event.
+              starts=[]
+              for line in select(p,'data')[0].xpath('.//dd//div'):
+               t=txt(line)
+               dm=re.search(r'(\d{4})\s*/\s*(\d+)\s*/\s*(\d+)',t)
+               if dm and day(int(dm[1]),dm[2],dm[3])==d and hm(t):starts.append(hm(t))
+              if not starts and re.search(rf'{d.year}\s*/\s*0?{d.month}\s*/\s*0?{d.day}(?!\d)',info) and hm(info): starts=[hm(info)]
+              if not starts:partial=True
+              for start in set(starts):partial|=not add(rows,'東京ガーデンシアター',d,title,start,detail)
+             except Exception:partial=True
+           return rows,partial
+          def yoyogi(url):
+           rows=[];partial=False
+           for y,m in months:
+            u=url if (y,m)==(today.year,today.month) else url.replace('1st.html',f'1st_{y}{m:02}.html');doc=fetch(u);cards=select(doc,'event-list__item')
+            if not cards and not re.search(r'現在\s*0件',txt(doc)): raise ValueError('日程欄未確認')
+            for c in cards:
+             stamp=c.xpath('.//time/@datetime')
+             if not stamp:continue
+             try:d=date.fromisoformat(stamp[0])
+             except ValueError:continue
+             if d not in days:continue
+             title=txt(next(iter(c.xpath('.//h3')),None))
+             start=hm(field(c,'event-list__time'))
+             partial|=not add(rows,'国立代々木競技場',d,title,start,u,'イベント')
+           return rows,partial
+          def bigsight(url):
+           rows=[];partial=True # Official list is paginated and may not contain all dates.
+           doc=fetch(url);cards=need(select(doc,'lyt-event-01'),'日程欄未確認')
+           for c in cards:
+            text=txt(c);ds=re.findall(r'(\d{4})年(\d+)月(\d+)日',text)
+            if not ds:continue
+            startday=day(int(ds[0][0]),*ds[0][1:]);endday=day(int(ds[1][0]),*ds[1][1:]) if len(ds)>1 else startday
+            if not startday or not endday:continue
+            title=txt(next(iter(c.xpath('.//h3')),None)).replace('新規タブで開きます','').strip()
+            t=re.search(r'開催時間\s*(\d{1,2}):(\d{2})\s*[-~〜～]\s*(\d{1,2}):(\d{2})',text)
+            if not t:continue
+            start=f'{int(t[1]):02}:{t[2]}';end=f'{int(t[3]):02}:{t[4]}'
+            for d in days:
+             if startday<=d<=endday:
+              # When last day has a different end, avoid treating common end as official.
+              finish=end
+              adj=re.search(r'最終日は(\d+)時間前に終了',text)
+              if d==endday and adj:
+               mins=int(t[3])*60+int(t[4])-int(adj[1])*60
+               if mins>=0:finish=f'{mins//60:02}:{mins%60:02}'
+              add(rows,'東京ビッグサイト',d,title,start,url,'展示会',finish)
+           return rows,partial
+          def national(url):
+           rows=[];partial=len(months)>1
+           doc=fetch(url);cards=need(select(doc,'p-schedule-calendar-list__item'),'日程欄未確認')
+           for c in cards:
+            dates=[day(int(y),m,d) for y,m,d in re.findall(r'(\d{4})(\d{1,2})/(\d{1,2})',field(c,'p-schedule-calendar-list__date-row'))]
+            targets=[d for d in dates if d in days]
+            if not targets:continue
+            name=field(c,'p-schedule-calendar-list__title')
+            category='スポーツ' if 'スポーツ' in field(c,'p-schedule-calendar-list__category-label') else 'コンサート'
+            t=txt(next(iter(c.xpath('.//dt[contains(.,"開始時間")]/following-sibling::dd[1]')),None))
+            kick=re.search(r'(\d{1,2}):(\d{2})\s*キックオフ',t)
+            start=hm(t) or (f'{int(kick[1]):02}:{kick[2]}' if kick else None)
+            if len(dates)>1 and '両日' not in t:partial=True;continue
+            for d in targets:partial|=not add(rows,'国立競技場',d,name,start,url,category)
+           return rows,partial
+          def forum(url):
+           rows=[];partial=len(months)>1
+           doc=fetch(url);cards=need(select(doc,'p-eventTop_date_table'),'日程欄未確認')
+           detail_cache={}
+           for c in cards:
+            dm=re.search(r'(\d{4})年(\d+)月(\d+)日',txt(next(iter(c.xpath('./dt')),None)))
+            if not dm:continue
+            d=day(int(dm[1]),dm[2],dm[3])
+            if d not in days:continue
+            for a in c.xpath('.//a[contains(@href,"detail.html?id=")]'):
+             u=urljoin(url,a.get('href'));name=txt(a)
+             if urlparse(u).netloc!=urlparse(url).netloc:partial=True;continue
+             try:
+              if u not in detail_cache:
+               if len(detail_cache)>=14:partial=True;continue
+               detail_cache[u]=None
+               p=fetch(u)
+               detail_cache[u]=txt(next(iter(p.xpath('//*[@id="contentsHeading--detail_term"]/following-sibling::div[1]')),None))
+              t=detail_cache[u] or ''
+              ds=re.findall(r'(\d{4})年(\d+)月(\d+)日',t)
+              # Only resolve explicitly dated single-day schedule (or time clearly attached to that date).
+              if len(ds)!=1 or day(int(ds[0][0]),*ds[0][1:])!=d:partial=True;continue
+              starts=re.findall(r'(?:開演|開始)[\s:：]*(\d{1,2}):(\d{2})',t)
+              if not starts:partial=True
+              for h,mi in set(starts):partial|=not add(rows,'東京国際フォーラム',d,name,f'{int(h):02}:{mi}',u,'イベント')
+             except Exception:partial=True
+           return rows,partial
+          def unsupported(url):return [],True
+          SOURCES=[
+           ('東京ドーム','https://www.tokyo-dome.co.jp/dome/event',dome),
+           ('日本武道館','https://www.nipponbudokan.or.jp/event/',budokan),
+           ('有明アリーナ','https://ariake-arena.tokyo/event/',ariake),
+           ('東京ガーデンシアター','https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/',garden),
+           ('国立代々木競技場','https://www.jpnsport.go.jp/yoyogi/event/1st.html',yoyogi),
+           ('東京ビッグサイト','https://www.bigsight.jp/visitor/event/',bigsight),
+           ('神宮球場','https://www.jingu-stadium.com/event/?vm=r',unsupported),
+           ('両国国技館','https://kokugikan.sumo.or.jp/Schedule/show/',unsupported),
+           ('東京国際フォーラム','https://www.t-i-forum.co.jp/visitors/event/',forum),
+           ('国立競技場','https://jns-e.com/calendar/',national),
+          ]
+          def collect(src):
+           venue,url,parser=src
+           if parser is unsupported:return [],dict(venue=venue,url=url,status='manual',count=0)
+           try:
+            rows,partial=parser(url)
+            rows=list({e['id']:e for e in rows}.values())
+            return rows,dict(venue=venue,url=url,status='partial' if partial else 'ok',count=len(rows))
+           except Exception as e:
+            print(venue,type(e).__name__,str(e)[:120],file=sys.stderr)
+            return [],dict(venue=venue,url=url,status='error',count=0)
+          def main():
+           try:old=json.loads(out.read_text()).get('events',[])
+           except:old=[]
+           feed={'schema':1,'generatedAt':now.isoformat(timespec='seconds'),'from':first.isoformat(),'through':last.isoformat(),'sources':[],'events':[]}
+           with ThreadPoolExecutor(max_workers=5) as ex:
+            for rows,source in ex.map(collect,SOURCES):
+             print(source,flush=True);feed['sources'].append(source)
+             # Keep last verified rows during errors/partial coverage, with original confirmation date.
+             if source['status']!='ok':
+              ids={e['id'] for e in rows}
+              rows += [e for e in old if e.get('venue')==source['venue'] and first.isoformat()<=e.get('date','')<=last.isoformat() and e.get('id') not in ids and not any(x['date']==e.get('date') and x['name']==e.get('name') for x in rows)]
+             feed['events']+=rows
+           feed['events'].sort(key=lambda e:(e['date'],e['start'],e['venue'],e['name']))
+           tmp=out.with_suffix('.tmp');tmp.write_text(json.dumps(feed,ensure_ascii=False,indent=2)+'\n');tmp.replace(out)
+          if __name__=='__main__':main()
+          PY
+      - name: Publish event data
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- events.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update public event schedules'
+            git push
+          fi
