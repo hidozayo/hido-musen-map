@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-27T18:54:37+09:00",
-  "from": "2026-12-27",
-  "through": "2026-12-30",
+  "generatedAt": "2026-12-28T05:51:48+09:00",
+  "from": "2026-12-28",
+  "through": "2026-12-31",
   "sources": [
     {
       "venue": "東京ドーム",
       "url": "https://www.tokyo-dome.co.jp/dome/event",
       "status": "ok",
-      "count": 2
+      "count": 3
     },
     {
       "venue": "日本武道館",
@@ -26,7 +26,7 @@
       "venue": "東京ガーデンシアター",
       "url": "https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/",
       "status": "ok",
-      "count": 4
+      "count": 3
     },
     {
       "venue": "国立代々木競技場",
@@ -38,7 +38,7 @@
       "venue": "東京ビッグサイト",
       "url": "https://www.bigsight.jp/visitor/event/",
       "status": "partial",
-      "count": 2
+      "count": 3
     },
     {
       "venue": "神宮球場",
@@ -56,7 +56,7 @@
       "venue": "東京国際フォーラム",
       "url": "https://www.t-i-forum.co.jp/visitors/event/",
       "status": "partial",
-      "count": 4
+      "count": 3
     },
     {
       "venue": "国立競技場",
@@ -67,71 +67,6 @@
   ],
   "events": [
     {
-      "id": "auto-f688567f5d4d1b03fbcdcd79",
-      "date": "2026-12-27",
-      "venue": "有明アリーナ",
-      "name": "L'Arc-en-Ciel 35th L'Anniversary TOUR",
-      "start": "16:00",
-      "minutes": 150,
-      "category": "コンサート",
-      "endKind": "推定",
-      "url": "https://ariake-arena.tokyo/event/",
-      "checked": "2026-12-27",
-      "cancelled": false
-    },
-    {
-      "id": "auto-d4d9a4497dd29c5b4fe17e13",
-      "date": "2026-12-27",
-      "venue": "東京国際フォーラム",
-      "name": "林ゆうき〜劇伴食堂 肆",
-      "start": "16:30",
-      "minutes": 150,
-      "category": "イベント",
-      "endKind": "推定",
-      "url": "https://www.t-i-forum.co.jp/visitors/event/detail.html?id=20261227_0521",
-      "checked": "2026-12-27",
-      "cancelled": false
-    },
-    {
-      "id": "auto-ba2333057167c8add55ade37",
-      "date": "2026-12-27",
-      "venue": "東京ガーデンシアター",
-      "name": "【速報】しまさかでバースデーイベントやるってよwww >>10th anniversary 〜Present For You〜",
-      "start": "17:00",
-      "minutes": 150,
-      "category": "コンサート",
-      "endKind": "推定",
-      "url": "https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/5656/",
-      "checked": "2026-12-27",
-      "cancelled": false
-    },
-    {
-      "id": "auto-24b50f9b8a72f84f14c6e33d",
-      "date": "2026-12-27",
-      "venue": "東京国際フォーラム",
-      "name": "大神 20周年記念コンサート ~大神 音絵巻~",
-      "start": "17:00",
-      "minutes": 150,
-      "category": "イベント",
-      "endKind": "推定",
-      "url": "https://www.t-i-forum.co.jp/visitors/event/detail.html?id=20261227_0424",
-      "checked": "2026-12-27",
-      "cancelled": false
-    },
-    {
-      "id": "auto-97c6eec729db0437ecbd74b3",
-      "date": "2026-12-27",
-      "venue": "日本武道館",
-      "name": "TK from 凛として時雨",
-      "start": "18:00",
-      "minutes": 150,
-      "category": "イベント",
-      "endKind": "推定",
-      "url": "https://www.nipponbudokan.or.jp/event/",
-      "checked": "2026-12-27",
-      "cancelled": false
-    },
-    {
       "id": "auto-5d778e7f08ab9b9d897e4468",
       "date": "2026-12-28",
       "venue": "国立競技場",
@@ -141,7 +76,7 @@
       "category": "スポーツ",
       "endKind": "推定",
       "url": "https://jns-e.com/calendar/",
-      "checked": "2026-12-27",
+      "checked": "2026-12-28",
       "cancelled": false
     },
     {
@@ -154,7 +89,7 @@
       "category": "コンサート",
       "endKind": "推定",
       "url": "https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/5608/",
-      "checked": "2026-12-27",
+      "checked": "2026-12-28",
       "cancelled": false
     },
     {
@@ -167,7 +102,7 @@
       "category": "イベント",
       "endKind": "推定",
       "url": "https://www.nipponbudokan.or.jp/event/",
-      "checked": "2026-12-27",
+      "checked": "2026-12-28",
       "cancelled": false
     },
     {
@@ -180,7 +115,7 @@
       "category": "展示会",
       "endKind": "公式終了予定",
       "url": "https://www.bigsight.jp/visitor/event/",
-      "checked": "2026-12-27",
+      "checked": "2026-12-28",
       "cancelled": false
     },
     {
@@ -193,7 +128,7 @@
       "category": "コンサート",
       "endKind": "推定",
       "url": "https://ariake-arena.tokyo/event/",
-      "checked": "2026-12-27",
+      "checked": "2026-12-28",
       "cancelled": false
     },
     {
@@ -206,7 +141,7 @@
       "category": "コンサート",
       "endKind": "推定",
       "url": "https://www.tokyo-dome.co.jp/dome/event?date=2026-12",
-      "checked": "2026-12-27",
+      "checked": "2026-12-28",
       "cancelled": false
     },
     {
@@ -219,7 +154,7 @@
       "category": "イベント",
       "endKind": "推定",
       "url": "https://www.nipponbudokan.or.jp/event/",
-      "checked": "2026-12-27",
+      "checked": "2026-12-28",
       "cancelled": false
     },
     {
@@ -232,7 +167,7 @@
       "category": "コンサート",
       "endKind": "推定",
       "url": "https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/6031/",
-      "checked": "2026-12-27",
+      "checked": "2026-12-28",
       "cancelled": false
     },
     {
@@ -245,7 +180,7 @@
       "category": "展示会",
       "endKind": "公式終了予定",
       "url": "https://www.bigsight.jp/visitor/event/",
-      "checked": "2026-12-27",
+      "checked": "2026-12-28",
       "cancelled": false
     },
     {
@@ -258,7 +193,7 @@
       "category": "イベント",
       "endKind": "推定",
       "url": "https://www.t-i-forum.co.jp/visitors/event/detail.html?id=20261230_0714",
-      "checked": "2026-12-27",
+      "checked": "2026-12-28",
       "cancelled": false
     },
     {
@@ -271,7 +206,7 @@
       "category": "コンサート",
       "endKind": "推定",
       "url": "https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/6031/",
-      "checked": "2026-12-27",
+      "checked": "2026-12-28",
       "cancelled": false
     },
     {
@@ -284,7 +219,7 @@
       "category": "イベント",
       "endKind": "推定",
       "url": "https://www.t-i-forum.co.jp/visitors/event/detail.html?id=20261230_0714",
-      "checked": "2026-12-27",
+      "checked": "2026-12-28",
       "cancelled": false
     },
     {
@@ -297,7 +232,7 @@
       "category": "コンサート",
       "endKind": "推定",
       "url": "https://www.tokyo-dome.co.jp/dome/event?date=2026-12",
-      "checked": "2026-12-27",
+      "checked": "2026-12-28",
       "cancelled": false
     },
     {
@@ -310,7 +245,72 @@
       "category": "イベント",
       "endKind": "推定",
       "url": "https://www.nipponbudokan.or.jp/event/",
-      "checked": "2026-12-27",
+      "checked": "2026-12-28",
+      "cancelled": false
+    },
+    {
+      "id": "auto-54cff56b2b4c297b9798091b",
+      "date": "2026-12-31",
+      "venue": "東京ビッグサイト",
+      "name": "コミックマーケット109",
+      "start": "10:30",
+      "minutes": 330,
+      "category": "展示会",
+      "endKind": "公式終了予定",
+      "url": "https://www.bigsight.jp/visitor/event/",
+      "checked": "2026-12-28",
+      "cancelled": false
+    },
+    {
+      "id": "auto-b8548e5ed915da2da7a7988c",
+      "date": "2026-12-31",
+      "venue": "有明アリーナ",
+      "name": "第10回 ももいろ歌合戦",
+      "start": "13:00",
+      "minutes": 150,
+      "category": "コンサート",
+      "endKind": "推定",
+      "url": "https://ariake-arena.tokyo/event/",
+      "checked": "2026-12-28",
+      "cancelled": false
+    },
+    {
+      "id": "auto-1c33147be18b127ccc07bae0",
+      "date": "2026-12-31",
+      "venue": "日本武道館",
+      "name": "布袋寅泰",
+      "start": "16:00",
+      "minutes": 150,
+      "category": "イベント",
+      "endKind": "推定",
+      "url": "https://www.nipponbudokan.or.jp/event/",
+      "checked": "2026-12-28",
+      "cancelled": false
+    },
+    {
+      "id": "auto-a915cb9d2c7a7f43802dcdd1",
+      "date": "2026-12-31",
+      "venue": "東京ドーム",
+      "name": "COUNTDOWN CONCERT 2026-2027 STARTO to WORLD",
+      "start": "21:45",
+      "minutes": 150,
+      "category": "コンサート",
+      "endKind": "推定",
+      "url": "https://www.tokyo-dome.co.jp/dome/event?date=2026-12",
+      "checked": "2026-12-28",
+      "cancelled": false
+    },
+    {
+      "id": "auto-b67e5026f7b7b5402d25a55c",
+      "date": "2026-12-31",
+      "venue": "東京国際フォーラム",
+      "name": "カウントダウン ミュージカルコンサート 2026-2027",
+      "start": "22:00",
+      "minutes": 150,
+      "category": "イベント",
+      "endKind": "推定",
+      "url": "https://www.t-i-forum.co.jp/visitors/event/detail.html?id=20261231_0623",
+      "checked": "2026-12-28",
       "cancelled": false
     }
   ]
