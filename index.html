@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#17191c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="ヒド無線MAP">
-<title>ヒド無線MAP Ver.2.9.1</title>
+<title>ヒド無線MAP Ver.3.0.1</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans',Meiryo,sans-serif;color:#15263b;background:#eef2f5;font-size:16px}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.5;cursor:default}header{background:#15263b;color:white;padding:calc(15px + env(safe-area-inset-top)) 18px 17px}header .inner{max-width:650px;margin:auto;display:flex;justify-content:space-between;align-items:center}h1{font-size:23px;margin:0;letter-spacing:.03em}.ver{font-size:12px;color:#bdcbd8}main{max-width:650px;margin:auto;padding:13px 12px 115px}.panel{background:white;border:1px solid #dce4ea;border-radius:15px;padding:14px;margin:0 0 12px;box-shadow:0 2px 8px #15263b08}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#fff;border:1px solid #dce4ea;border-radius:14px;padding:13px}.stat span{display:block;color:#566879;font-size:13px}.stat strong{font-size:30px;font-variant-numeric:tabular-nums}.stat small{font-size:14px;margin-left:4px}.record{border:0;border-radius:14px;background:#146a48;color:white;width:100%;min-height:76px;font-weight:800;font-size:23px;box-shadow:0 4px 0 #0b4b33}.record small{display:block;font-size:12px;font-weight:500;margin-top:5px}.sub{font-size:12px;color:#5d6b79;line-height:1.6;margin:9px 0 0}.status{font-size:13px;line-height:1.6;margin-top:10px;white-space:pre-wrap}.status.error{color:#b42318}.status.ok{color:#146a48}h2{font-size:16px;margin:0 0 11px}.map-panel{padding:0;overflow:hidden}.map-head{padding:12px 13px;display:flex;align-items:center;justify-content:space-between;gap:8px}.map-head h2{margin:0}#map{height:310px;background:#e2e9ec;z-index:0}.map-note{font-size:11px;padding:8px 12px;color:#566879;line-height:1.5}.btn{border:1px solid #cbd6df;color:#15263b;background:white;border-radius:9px;padding:9px 12px;font-size:13px;font-weight:650;min-height:40px}.btn.danger{color:#b42318}.btn.primary{background:#15263b;color:white;border-color:#15263b}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}label{font-size:12px;color:#566879;display:block}select,input[type=date]{width:100%;border:1px solid #cbd6df;border-radius:8px;padding:8px;background:#fff;color:#15263b;min-height:42px;margin-top:4px}.entry{padding:11px 0;border-top:1px solid #e2e8ed;display:flex;gap:9px;align-items:center}.entry-main{flex:1;min-width:0}.entry strong{font-size:15px}.entry small{display:block;color:#566879;font-size:12px;line-height:1.55}.entry button{flex:none}.empty{padding:18px 0;color:#6b7785;font-size:14px;text-align:center}.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #dce4ea;padding:7px 10px calc(8px + env(safe-area-inset-bottom));z-index:1000}.tab-inner{max-width:650px;margin:auto;display:flex;gap:6px}.tab{flex:1;border:0;background:white;color:#5a6b7a;border-radius:9px;min-height:48px;font-size:12px;font-weight:700}.tab span{display:block;font-size:18px}.tab.active{background:#e8f2ed;color:#146a48}.hidden{display:none!important}.notice{font-size:13px;line-height:1.65;background:#f1f5f8;border-radius:9px;padding:10px;margin:8px 0}.barrow{display:grid;grid-template-columns:68px 1fr 30px;align-items:center;gap:8px;font-size:12px;margin:8px 0}.track{height:12px;background:#e7edf1;border-radius:5px;overflow:hidden}.fill{height:100%;background:#267e61;border-radius:5px}.legend{display:flex;align-items:center;gap:6px;font-size:12px;color:#566879}.dot{width:10px;height:10px;background:#d94d44;border-radius:50%}.dot.manual{background:#e8a329}.test{color:#805300}.leaflet-popup-content{font-size:13px;line-height:1.5}.file{display:none}a{color:#165b93}#mapFallback{padding:20px;line-height:1.6}button:focus-visible{outline:3px solid #4088c8;outline-offset:2px}
@@ -213,6 +213,14 @@ body.dark .staff-details{border-color:#454a51}
 .staff-line{font-size:13px;line-height:1.6;padding:4px 0}
 .event-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .event-header h2{font-size:20px;margin:0}
+.event-refresh-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.event-refresh-row .btn{min-height:44px}
+#eventFeedStatus{flex:1;min-width:140px;white-space:pre-line;line-height:1.5}
+#eventSourceDetail{margin:0 0 15px;font-size:13px}
+#eventSourceDetail summary{padding:10px 0;cursor:pointer}
+#eventSources{display:grid;gap:6px}
+#eventSources a{color:inherit;text-decoration:underline}
+
 .event-panel-title{margin:0 0 8px}
 .event-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
 .event-grid label{min-width:0}
@@ -238,7 +246,7 @@ body.dark .report-mode-tabs .btn[aria-pressed="true"]{border-color:#6ad3e8;backg
 #placeReportPaper .report-table td small{font-size:10px}
 @media print{#placeReportPaper .report-table td{font-size:9pt}}
 </style></head>
-<body class="dark"><header><div class="inner"><h1>ヒド無線MAP</h1><div class="header-actions"><span class="ver">Ver.2.9.1 試作版</span><button type="button" id="updateApp" class="update-button" aria-label="最新版を確認・更新"><span class="update-icon" aria-hidden="true">↻</span><span id="updateLabel">更新</span></button></div></div></header>
+<body class="dark"><header><div class="inner"><h1>ヒド無線MAP</h1><div class="header-actions"><span class="ver">Ver.3.0.1 試作版</span><button type="button" id="updateApp" class="update-button" aria-label="最新版を確認・更新"><span class="update-icon" aria-hidden="true">↻</span><span id="updateLabel">更新</span></button></div></div></header>
 <main>
 <section id="prep">
 <div class="prep-top"><div class="prep-date" id="prepDate"></div><button id="themeToggle" class="btn mode" aria-label="画面の色を切り替え">☀ ライト</button></div>
@@ -346,9 +354,9 @@ body.dark .report-mode-tabs .btn[aria-pressed="true"]{border-color:#6ad3e8;backg
 </section>
 <section id="eventPage" class="hidden">
 <div class="event-header"><h2>イベント・終演情報</h2><button class="btn primary" id="eventAdd">＋ 登録</button></div>
-<div class="panel"><label for="eventFilter">表示日</label><select id="eventFilter"><option value="today">今日</option><option value="tomorrow">明日</option><option value="both">今日・明日</option><option value="all">登録済みすべて</option></select><p id="eventDataStatus" class="sub"></p><div id="eventMap" aria-label="イベント会場マップ"></div><p class="sub" id="eventMapFallback">地図が表示されない場合も、下の一覧で会場を確認できます。</p><p class="sub">会場の代表位置を表示。終演時間は目安です。</p></div>
+<div class="panel"><div class="event-refresh-row"><button class="btn primary" id="eventRefresh">↻ イベント更新</button><div id="eventFeedStatus" class="sub" role="status" aria-live="polite"></div></div><details id="eventSourceDetail"><summary>会場別の取得状況</summary><div id="eventSources"></div></details><label for="eventFilter">表示日</label><select id="eventFilter"><option value="today">今日</option><option value="tomorrow">明日</option><option value="both">今日・明日</option><option value="all">登録済みすべて</option></select><p id="eventDataStatus" class="sub"></p><div id="eventMap" aria-label="イベント会場マップ"></div><p class="sub" id="eventMapFallback">地図が表示されない場合も、下の一覧で会場を確認できます。</p><p class="sub">会場の代表位置を表示。終演時間は目安です。</p></div>
 <div id="eventCards"></div>
-<div class="panel"><h2>公式日程を確認</h2><div id="venueLinks"></div><button id="eventImportOpen" class="btn event-entry">イベントJSONを取り込む</button><p class="sub">初期収録は2026年12月20日確認分。以降は手動登録・JSON取込で追加します。自動収集・リアルタイム更新は未対応です。営業区域・待機可否は自身で確認し、安全に停車してから操作してください。</p></div>
+<div class="panel"><h2>公式日程を確認</h2><div id="venueLinks"></div><button id="eventImportOpen" class="btn event-entry">イベントJSONを取り込む</button><p class="sub">自動取得は公開日程がある会場から順次収集します。取得できない会場・開始時刻が未発表の催しは公式情報をご確認ください。手動登録・JSON取込も引き続き利用できます。営業区域・待機可否は自身で確認し、安全に停車してから操作してください。</p></div>
 </section></main><nav class="tabs"><div class="tab-inner"><button class="tab active" data-tab="prep"><span>⌂</span>ホーム</button><button class="tab" data-tab="home"><span>⌖</span>記録・地図</button><button class="tab" data-tab="history"><span>☷</span>記録一覧</button><button class="tab" data-tab="analysis"><span>▥</span>営業分析</button><button class="tab" data-tab="eventPage"><span>▦</span>イベント</button></div></nav>
 <dialog class="fare-dialog" id="fareDialog" aria-labelledby="fareDialogTitle">
   <form id="fareForm" novalidate>
@@ -400,6 +408,22 @@ let records=[],map=null,layer=null,here=null,manualMode=false,filterActive=false
 const SHIFT_KEY=KEY+'-shifts-v2', PREF_KEY=KEY+'-prefs-v2', DATA_KEY=KEY+'-data-v22';let activeShift=null,shiftHistory=[],prefs={theme:'dark',weather:'晴',dayType:'曜日どおり',planned:'15:30',meter:'',goal:'',strategy:'',events:'',notes:{}};
 const pad=n=>String(n).padStart(2,'0');
 const localDay=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+function csvDateTime(t){const ms=Date.parse(t);if(!Number.isFinite(ms))return ["",""];const iso=new Date(ms+9*3600000).toISOString();return [iso.slice(0,10),iso.slice(11,19)];}
+// 日付と時刻は実際の日本時間、曜日は乗務開始日を基準にする。
+function csvFields(t,shiftStart=t){
+ const [date,time]=csvDateTime(t);if(!date)return ["","",""];
+ const start=Date.parse(shiftStart),ms=Number.isFinite(start)?start:Date.parse(t);
+ return [date,weekdays[new Date(ms+9*3600000).getUTCDay()],time];
+}
+function recordShiftStart(r){
+ const shifts=allShifts();
+ if(r.shiftId)return shifts.find(a=>a.id===r.shiftId)?.start??r.time;
+ const linked=shifts.filter(a=>[...tripsOf(a),...(a.currentTrip?[a.currentTrip]:[])].some(t=>t.id===r.id&&t.method==='GO'&&t.received));
+ if(linked.length===1)return linked[0].start;
+ const time=Date.parse(r.time);
+ const matching=shifts.filter(a=>time>=Date.parse(a.start)&&time<=(a.end?Date.parse(a.end):Date.now()));
+ return matching.length===1?matching[0].start:r.time;
+}
 const fmt=t=>{const d=new Date(t);return `${localDay(d)}（${weekdays[d.getDay()]}） ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`};
 function valid(r){return r&&typeof r.id==='string'&&typeof r.time==='string'&&Number.isFinite(Date.parse(r.time))&&Number.isFinite(r.lat)&&Math.abs(r.lat)<=90&&Number.isFinite(r.lng)&&Math.abs(r.lng)<=180&&['gps','manual'].includes(r.source)&&(r.accuracy===null||(Number.isFinite(r.accuracy)&&r.accuracy>=0))}
 function msg(s,type=''){ $('status').textContent=s;$('status').className='status '+type; }
@@ -419,7 +443,7 @@ function filtered(){return records.filter(r=>{const d=new Date(r.time);return ($
 function markers(list){if(!layer)return;layer.clearLayers();const mode=$('pointMode').value||'all';if(mode==='all'||mode==='go'||filterActive)list.forEach(r=>{const p=document.createElement('div');p.textContent=fmt(r.time)+'｜'+(r.source==='gps'?'GPS 約'+Math.round(r.accuracy)+'m':'手動（推定）');L.circleMarker([r.lat,r.lng],{radius:8,color:'#fff',weight:2,fillColor:r.source==='gps'?'#d94d44':'#e8a329',fillOpacity:.9}).bindPopup(p).addTo(layer);});addObservationMarkers();}
 function fit(list){if(!map||!list.length)return;map.fitBounds(L.latLngBounds(list.map(r=>[r.lat,r.lng])),{padding:[30,30],maxZoom:16});}
 function showTab(tab){for(const id of ['prep','home','history','analysis','report','eventPage'])$(id).classList.toggle('hidden',id!==tab);document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',(b.dataset.tab===tab)||(tab==='report'&&b.dataset.tab==='analysis')));if(tab!=='report')stopAddressLookup();if(tab==='home'&&map)setTimeout(()=>{map.invalidateSize();if(!map._hidoShown){map._hidoShown=true;fit(pointsForMap());}},0);window.scrollTo(0,0);}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{if(tripBusy)return;stopManual();clearTripMarker();showTab(b.dataset.tab);render();});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{if(tripBusy)return;stopManual();clearTripMarker();showTab(b.dataset.tab);render();if(b.dataset.tab==='eventPage')refreshEventFeed();});
 for(let h=0;h<24;h++){const o=document.createElement('option');o.value=h;o.textContent=pad(h)+':00〜'+pad(h)+':59';$('hour').append(o);}
 function renderEntries(){const list=filtered();$('resultCount').textContent=`${list.length} 件 / 全 ${records.length} 件`;$('entries').replaceChildren();if(!list.length){const p=document.createElement('div');p.className='empty';p.textContent='記録はありません。';$('entries').append(p);return;}list.forEach(r=>{const item=document.createElement('div');item.className='entry';const info=document.createElement('div');info.className='entry-main';const title=document.createElement('strong');title.textContent=fmt(r.time);const details=document.createElement('small');details.textContent=(r.source==='gps'?'GPS記録・精度 約'+Math.round(r.accuracy)+'m':'手動記録（推定）')+'｜'+r.lat.toFixed(5)+', '+r.lng.toFixed(5);info.append(title,details);const go=document.createElement('button');go.className='btn';go.textContent='地図';go.disabled=!map;go.onclick=()=>{clearTripMarker();filterActive=false;render();showTab('home');setTimeout(()=>{map.invalidateSize();map.setView([r.lat,r.lng],17);},0);};const del=document.createElement('button');del.className='btn danger';del.textContent='削除';del.onclick=()=>{if(tripBusy||busy)return;if(confirm(fmt(r.time)+' の記録を削除しますか？')&&persist(records.filter(x=>x.id!==r.id)))render();};item.append(info,go,del);$('entries').append(item);});}
 function bars(id,labels,counts){const host=$(id);host.replaceChildren();const max=Math.max(1,...counts);labels.forEach((label,i)=>{const row=document.createElement('div');row.className='barrow';const t=document.createElement('span');t.textContent=label;const track=document.createElement('div');track.className='track';const fill=document.createElement('div');fill.className='fill';fill.style.width=(counts[i]/max*100)+'%';track.append(fill);const n=document.createElement('span');n.textContent=counts[i]+'回';row.append(t,track,n);host.append(row);});}
@@ -427,7 +451,7 @@ function render(){ $('todayCount').textContent=records.filter(r=>activeShift ? D
 for(const id of ['weekday','hour','date','source'])$(id).onchange=()=>{renderEntries();if(filterActive)markers(filtered());};
 $('resetFilters').onclick=()=>{resetFilterValues();filterActive=false;render();};$('filterMap').onclick=()=>{clearTripMarker();filterActive=true;$('pointMode').value='go';render();showTab('home');setTimeout(()=>{if(map){map.invalidateSize();fit(filtered());}},0);msg('絞り込み条件に一致する '+filtered().length+' 件を地図に表示しています。');};$('showAll').onclick=()=>{clearTripMarker();filterActive=false;resetFilterValues();$('pointMode').value='all';render();fit(pointsForMap());msg('全記録を表示しています。');};
 function download(name,content,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
-$('csv').onclick=()=>{const header='日時,曜日,緯度,経度,記録方法,GPS精度m';const rows=[...records].sort((a,b)=>Date.parse(a.time)-Date.parse(b.time)).map(r=>[fmt(r.time),weekdays[new Date(r.time).getDay()],r.lat,r.lng,r.source==='gps'?'GPS':'手動',r.accuracy??''].join(','));download('hido_musen_'+localDay(new Date())+'.csv','\ufeff'+[header,...rows].join('\r\n'),'text/csv;charset=utf-8');};
+$('csv').onclick=()=>{const header='日付,曜日,時刻,緯度,経度,記録方法,GPS精度m';const rows=[...records].sort((a,b)=>Date.parse(a.time)-Date.parse(b.time)).map(r=>[...csvFields(r.time,recordShiftStart(r)),r.lat,r.lng,r.source==='gps'?'GPS':'手動',r.accuracy??''].join(','));download('hido_musen_'+localDay(new Date())+'.csv','\ufeff'+[header,...rows].join('\r\n'),'text/csv;charset=utf-8');};
 $('backup').onclick=()=>{if(!storageOK||!shiftStorageOK){alert('保存データを正常に読み込めていません。');return;}download('hido_musen_backup_'+localDay(new Date())+'.json',JSON.stringify({version:2,records,active:activeShift,history:shiftHistory},null,2),'application/json');};$('restore').onclick=()=>{if(busy||tripBusy)return;$('file').click();};$('file').onchange=async()=>{try{const f=$('file').files[0];if(!f)return;const data=JSON.parse(await f.text());if(busy||tripBusy){alert('位置情報取得が終了してから読み込んでください。');return;}if(data.version===2){if(!validAll(data))throw Error('invalid');if(activeShift){alert('全体バックアップの復元は帰庫後に行ってください。');return;}if(confirm('現在の無線記録・乗務・休憩・営業履歴を、このバックアップの内容で置き換えます。必要なら先に現在のバックアップを保存してください。続けますか？')&&saveAll(data.records,data.active,data.history)){updateShiftUI();render();showTab(activeShift?'home':'prep');alert('復元しました。');}}else if(data.version===1&&Array.isArray(data.records)&&data.records.every(valid)){const merged=new Map(records.map(r=>[r.id,r]));data.records.forEach(r=>{if(!merged.has(r.id))merged.set(r.id,r);});if(confirm('旧形式のGO地点記録を追加します。同じIDは重複させません。')&&persist([...merged.values()])){render();alert('読み込みました。');}}else throw Error('invalid');}catch(e){alert('バックアップを読み込めませんでした。');}finally{$('file').value='';}};
 $('clear').onclick=()=>{if(tripBusy||busy)return;if(confirm('GO地点記録 '+records.length+' 件を削除します。営業履歴は残ります。バックアップは作成済みですか？')&&confirm('本当にすべて削除しますか？')&&persist([])){render();alert('削除しました。');}};
 
@@ -476,7 +500,7 @@ $('tripAction').onclick=()=>performTripAction();
 $('tripCancel').onclick=()=>{if(!activeShift||phase()!=='pickup'||busy||tripBusy)return;if(!confirm('迎車をキャンセルしますか？ GO受注地点と時刻は履歴に残します。'))return;const a=activeShift;const t={...a.currentTrip,cancelled:{time:new Date().toISOString(),pos:null}};if(saveShift({...a,currentTrip:null,trips:[...tripsOf(a),t]},shiftHistory)){tripMessage('迎車をキャンセルしました。');updateShiftUI();render();}};
 function clearTripMarker(){if(map&&tripMarker)map.removeLayer(tripMarker);tripMarker=null;$('mapHeading').textContent='営業地点マップ';}
 function showTripPoint(e,label){if(!map||!e.pos)return;clearTripMarker();showTab('home');setTimeout(()=>{map.invalidateSize();tripMarker=L.circleMarker([e.pos.lat,e.pos.lng],{radius:11,color:'#fff',weight:3,fillColor:label==='乗車'?'#158266':label==='降車'?'#c45c28':label==='手上げ発見'?'#f09d47':label==='営業メモ'?'#a388dc':'#148cb5',fillOpacity:1}).addTo(map);const pop=document.createElement('div');pop.textContent=label+' '+fmt(e.time);tripMarker.bindPopup(pop).openPopup();$('mapHeading').textContent=label+'地点（営業履歴）';map.setView([e.pos.lat,e.pos.lng],17);$('mapHeading').scrollIntoView({block:'start'});},30);}
-// Ver.2.9.1: 誤操作で作られた営業記録を1件ずつ削除する。
+// Ver.3.0.1: 誤操作で作られた営業記録を1件ずつ削除する。
 function deleteTripRecord(shiftId,tripId){
  if(busy||tripBusy||!storageOK||!shiftStorageOK)return;
  const a=allShifts().find(s=>s.id===shiftId);
@@ -534,8 +558,8 @@ function saveFare(value){if(!fareTarget||busy||tripBusy)return;if(value!==null&&
 $('fareForm').onsubmit=e=>{e.preventDefault();const v=feeValues();if(!v){fareError('各料金は0〜9,999,999円の整数で入力してください（営収の合計も同じ上限）。利用なしは0円です。');return;}saveFare(v);};
 $('fareLater').onclick=closeFare;$('fareDialog').addEventListener('close',()=>{if(!$('fareDialog').open)fareTarget=null;});$('fareRemove').onclick=()=>{if(confirm('この乗車の運賃・迎車料金・高速道路代を未入力に戻しますか？'))saveFare(null);};
 $('pendingFare').onclick=()=>{const a=activeShift;const t=tripsOf(a).slice().reverse().find(t=>t.dropoff&&!t.cancelled&&!validFare(t.fare));if(t)openFare(a.id,t.id);};
-$('fareCsv').onclick=()=>{if(!storageOK||!shiftStorageOK)return;const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const rows=allShifts().flatMap(a=>tripsOf(a).filter(t=>t.dropoff&&!t.cancelled).map(t=>[fmt(a.start),t.method,t.received?fmt(t.received.time):'',t.pickup?fmt(t.pickup.time):'',fmt(t.dropoff.time),hasFeeBreakdown(t)?t.fare-t.pickupFee:'',hasFeeBreakdown(t)?t.pickupFee:'',t.fare??'',hasFeeBreakdown(t)?t.toll:'',hasFeeBreakdown(t)?t.fare+t.toll:'',hasFeeBreakdown(t)?'入力済み':validFare(t.fare)?'旧記録・内訳不明':'未入力']));download('hido_fares_'+localDay(new Date())+'.csv','\ufeff'+[['乗務出庫日時','営業方法','GO受注日時','乗車日時','降車日時','運賃（迎車除く・税込円）','迎車料金（円）','営収（税込円）','高速道路代（円）','支払総額（円）','入力状態'],...rows].map(r=>r.map(q).join(',')).join('\r\n'),'text/csv;charset=utf-8');};
-const APP_VERSION='2.9.1';
+$('fareCsv').onclick=()=>{if(!storageOK||!shiftStorageOK)return;const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const rows=allShifts().flatMap(a=>tripsOf(a).filter(t=>t.dropoff&&!t.cancelled).map(t=>[...csvFields(a.start,a.start),t.method,...csvFields(t.received?.time,a.start),...csvFields(t.pickup?.time,a.start),...csvFields(t.dropoff.time,a.start),hasFeeBreakdown(t)?t.fare-t.pickupFee:'',hasFeeBreakdown(t)?t.pickupFee:'',t.fare??'',hasFeeBreakdown(t)?t.toll:'',hasFeeBreakdown(t)?t.fare+t.toll:'',hasFeeBreakdown(t)?'入力済み':validFare(t.fare)?'旧記録・内訳不明':'未入力']));download('hido_fares_'+localDay(new Date())+'.csv','\ufeff'+[['乗務出庫日','乗務出庫曜日','乗務出庫時刻','営業方法','GO受注日','GO受注曜日','GO受注時刻','乗車日','乗車曜日','乗車時刻','降車日','降車曜日','降車時刻','運賃（迎車除く・税込円）','迎車料金（円）','営収（税込円）','高速道路代（円）','支払総額（円）','入力状態'],...rows].map(r=>r.map(q).join(',')).join('\r\n'),'text/csv;charset=utf-8');};
+const APP_VERSION='3.0.1';
 let updateChecking=false;
 function compareVersions(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return Math.sign(d);}return 0;}
 function updatingBlocked(){return busy||tripBusy||manualMode||$('fareDialog').open||$('reportMetaDialog').open||$('reportTripDialog').open||$('quickMemoDialog').open||$('eventDialog').open||$('eventImportDialog').open;}
@@ -872,7 +896,7 @@ function openReportTrip(shiftId,tripId){const found=findFareTrip(shiftId,tripId)
 $('reportTripClose').onclick=()=>$('reportTripDialog').close();
 $('reportTripForm').onsubmit=e=>{e.preventDefault();if(!reportTripTarget)return;const p=$('reportPassengers').value.trim().normalize('NFKC');if(p!==''&&(!/^\d+$/.test(p)||Number(p)>99)){$('reportTripError').textContent='人数は0〜99の整数を入力してください。';return;}const {shiftId,tripId}=reportTripTarget;const extra={pickupPlace:$('reportPickupPlace').value.trim().slice(0,120),dropoffPlace:$('reportDropoffPlace').value.trim().slice(0,120),passengers:p,payment:$('reportPayment').value.trim().slice(0,50)};if(changeReportShift(shiftId,a=>({...a,trips:tripsOf(a).map(t=>t.id===tripId?{...t,reportExtra:extra}:t)}))){$('reportTripDialog').close();reportTripTarget=null;}else $('reportTripError').textContent='保存できませんでした。';};
 function editReportBreak(id,i){const a=closedShifts().find(x=>x.id===id);const b=restIntervals(a)[i];if(!b)return;const v=prompt('休憩場所（任意）',reportText(b.place));if(v===null)return;changeReportShift(id,x=>({...x,breaks:restIntervals(x).map((b,j)=>j===i?{...b,place:v.trim().slice(0,120)}:b)}));}
-function reportCsvRows(a){const z=fareStats(a),m=reportMetrics(a),r=[['乗務日報（個人用）',localDay(new Date(a.start))],['出庫',fmt(a.start)],['帰庫',fmt(a.end)],['営収（税込）',z.total],['運賃（内訳あり分）',z.base],['迎車料金',z.pickup],['高速道路代（入力済み）',z.toll],['支払総額（記録済み）',z.paid],['完了乗車',z.count],['未入力件数',z.missing],['旧記録・内訳不明件数',z.legacy],['拘束時間',reportDuration(m.elapsed)],['休憩時間',reportDuration(m.rest)],['休憩を除く時間',reportDuration(m.work)],['全走行距離 km',reportKm(a)??''],['時間当たり営収',reportHourlyRate(z.total,m.work)??''],['天候',a.settings?.weather??''],['区分',a.settings?.dayType??'']];const meta=reportMeta(a);for(const [key,label] of REPORT_FIELDS)r.push([label,reportText(meta[key])]);r.push(['住所変換','番地候補（街区レベル位置参照情報 国土交通省 2025年版・加工）／町丁目推定（国土地理院）／未変換はGPS座標'],[],['番号','乗車日時','乗車地点','降車日時','降車地点','営業方法','人数','支払方法','運賃（迎車除く）','迎車料金','営収','高速道路代','支払総額','入力状態']);completedReportTrips(a).forEach((t,i)=>r.push([i+1,t.pickup?fmt(t.pickup.time):'',safePlace(t,'pickup'),fmt(t.dropoff.time),safePlace(t,'dropoff'),t.method,t.reportExtra?.passengers??'',t.reportExtra?.payment??'',hasFeeBreakdown(t)?t.fare-t.pickupFee:'',hasFeeBreakdown(t)?t.pickupFee:'',t.fare??'',hasFeeBreakdown(t)?t.toll:'',hasFeeBreakdown(t)?t.fare+t.toll:'',hasFeeBreakdown(t)?'入力済み':validFare(t.fare)?'旧記録・内訳不明':'未入力']));r.push([],['休憩開始','休憩終了','休憩時間','場所']);for(const b of restIntervals(a))r.push([fmt(b.start),fmt(b.end),reportDuration(restDuration(b.start,b.end)),reportText(b.place)]);r.push([],['時間帯','営収','乗車回数','未入力件数','休憩を除く時間','時間当たり営収']);for(const b of reportBins(a,reportHours))r.push([b.label,b.total,b.count,b.missing,reportDuration(b.work),b.rate??'']);return appendObservationCsv(r,a);}
+function reportCsvRows(a){const z=fareStats(a),m=reportMetrics(a),r=[['乗務日報（個人用）',...csvFields(a.start,a.start).slice(0,2)],['出庫日',...csvFields(a.start,a.start).slice(0,2)],['出庫時刻',csvDateTime(a.start)[1]],['帰庫日',...csvFields(a.end,a.start).slice(0,2)],['帰庫時刻',csvDateTime(a.end)[1]],['曜日の基準','出庫日の曜日（深夜0時以降も同じ）'],['営収（税込）',z.total],['運賃（内訳あり分）',z.base],['迎車料金',z.pickup],['高速道路代（入力済み）',z.toll],['支払総額（記録済み）',z.paid],['完了乗車',z.count],['未入力件数',z.missing],['旧記録・内訳不明件数',z.legacy],['拘束時間',reportDuration(m.elapsed)],['休憩時間',reportDuration(m.rest)],['休憩を除く時間',reportDuration(m.work)],['全走行距離 km',reportKm(a)??''],['時間当たり営収',reportHourlyRate(z.total,m.work)??''],['天候',a.settings?.weather??''],['区分',a.settings?.dayType??'']];const meta=reportMeta(a);for(const [key,label] of REPORT_FIELDS)r.push([label,reportText(meta[key])]);r.push(['住所変換','番地候補（街区レベル位置参照情報 国土交通省 2025年版・加工）／町丁目推定（国土地理院）／未変換はGPS座標'],[],['番号','乗車日','乗車曜日','乗車時刻','乗車地点','降車日','降車曜日','降車時刻','降車地点','営業方法','人数','支払方法','運賃（迎車除く）','迎車料金','営収','高速道路代','支払総額','入力状態']);completedReportTrips(a).forEach((t,i)=>r.push([i+1,...csvFields(t.pickup?.time,a.start),safePlace(t,'pickup'),...csvFields(t.dropoff.time,a.start),safePlace(t,'dropoff'),t.method,t.reportExtra?.passengers??'',t.reportExtra?.payment??'',hasFeeBreakdown(t)?t.fare-t.pickupFee:'',hasFeeBreakdown(t)?t.pickupFee:'',t.fare??'',hasFeeBreakdown(t)?t.toll:'',hasFeeBreakdown(t)?t.fare+t.toll:'',hasFeeBreakdown(t)?'入力済み':validFare(t.fare)?'旧記録・内訳不明':'未入力']));r.push([],['休憩開始日','休憩開始曜日','休憩開始時刻','休憩終了日','休憩終了曜日','休憩終了時刻','休憩時間','場所']);for(const b of restIntervals(a))r.push([...csvFields(b.start,a.start),...csvFields(b.end,a.start),reportDuration(restDuration(b.start,b.end)),reportText(b.place)]);r.push([],['時間帯','営収','乗車回数','未入力件数','休憩を除く時間','時間当たり営収']);for(const b of reportBins(a,reportHours))r.push([b.label,b.total,b.count,b.missing,reportDuration(b.work),b.rate??'']);return appendObservationCsv(r,a);}
 function reportCsvEscape(v){let t=String(v??'');if(typeof v==='string'&&/^\s*[=+\-@\t\r\n]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"';}
 $('reportCSV').onclick=()=>{const a=selectedReport();if(!a)return;const suffix=reportMode==='main'?'report':reportMode==='hand'?'hand_report':'go_report';const rows=reportMode==='main'?reportCsvRows(a):placeReportCsvRows(a,reportMode);download('hido_'+suffix+'_'+localDay(new Date(a.start))+'.csv','\ufeff'+rows.map(r=>r.map(reportCsvEscape).join(',')).join('\r\n'),'text/csv;charset=utf-8');};
 $('reportPrint').onclick=()=>{const a=selectedReport();if(!a)return;if(typeof window.print==='function'){try{window.print();}catch(e){alert('印刷画面を開けませんでした。CSV保存をご利用ください。');}}else alert('この環境は印刷に対応していません。CSV保存をご利用ください。');};
@@ -972,7 +996,7 @@ function renderObservations(){
  bars('sightingHours',h.map((_,i)=>pad(i)+'時'),h);
 }
 $('observationFilter').onchange=renderObservations;
-$('observationCSV').onclick=()=>{const rows=[['乗務出庫','種別','日時','場所','緯度','経度','GPS精度m','メモ'],...allObservations().map(({shift,o})=>[fmt(shift.start),observationLabel(o),fmt(o.time),observationPlace(o),o.pos?.lat??'',o.pos?.lng??'',o.pos?.accuracy??'',o.text??''])];download('hido_observations_'+localDay(new Date())+'.csv','\ufeff'+rows.map(r=>r.map(reportCsvEscape).join(',')).join('\r\n'),'text/csv;charset=utf-8');};
+$('observationCSV').onclick=()=>{const rows=[['乗務出庫日','乗務出庫曜日','乗務出庫時刻','種別','日付','曜日','時刻','場所','緯度','経度','GPS精度m','メモ'],...allObservations().map(({shift,o})=>[...csvFields(shift.start,shift.start),observationLabel(o),...csvFields(o.time,shift.start),observationPlace(o),o.pos?.lat??'',o.pos?.lng??'',o.pos?.accuracy??'',o.text??''])];download('hido_observations_'+localDay(new Date())+'.csv','\ufeff'+rows.map(r=>r.map(reportCsvEscape).join(',')).join('\r\n'),'text/csv;charset=utf-8');};
 function renderReportObservations(a){
  const host=$('reportObservations');host.replaceChildren();
  const list=observationsOf(a).slice().sort((x,y)=>Date.parse(x.time)-Date.parse(y.time));
@@ -980,7 +1004,7 @@ function renderReportObservations(a){
  host.append(node('p','手上げ発見 '+list.filter(o=>o.kind==='sighting').length+'件 ／ 営業メモ '+list.filter(o=>o.kind==='memo').length+'件','report-total-line'));
  for(const o of list){const row=node('div',undefined,'report-observation');row.append(node('strong',reportClock(o.time,a.start)+'　'+observationLabel(o)),node('p',observationPlace(o)));if(o.text)row.append(node('p',o.text,'obs-text'));host.append(row);}
 }
-function appendObservationCsv(r,a){r.push([],['手上げ発見・営業メモ'],['日時','種別','場所','緯度','経度','GPS精度m','メモ']);for(const o of observationsOf(a))r.push([fmt(o.time),observationLabel(o),observationPlace(o),o.pos?.lat??'',o.pos?.lng??'',o.pos?.accuracy??'',o.text??'']);return r;}
+function appendObservationCsv(r,a){r.push([],['手上げ発見・営業メモ'],['日付','曜日','時刻','種別','場所','緯度','経度','GPS精度m','メモ']);for(const o of observationsOf(a))r.push([...csvFields(o.time,a.start),observationLabel(o),observationPlace(o),o.pos?.lat??'',o.pos?.lng??'',o.pos?.accuracy??'',o.text??'']);return r;}
 function extraMapPoints(){return allObservations().filter(x=>x.o.pos).map(x=>({...x.o.pos,o:x.o}));}
 function addObservationMarkers(){if(!layer||filterActive)return;const mode=$('pointMode').value||'all';if(mode==='go')return;for(const {o} of extraMapPoints().filter(x=>mode==='all'||x.o.kind===mode)){
  const p=node('div');p.append(node('strong',observationLabel(o)+' '+fmt(o.time)),node('div',observationPlace(o)));if(o.text)p.append(node('div',o.text));L.circleMarker([o.pos.lat,o.pos.lng],{radius:8,color:'#fff',weight:2,fillColor:o.kind==='sighting'?'#f09d47':'#a388dc',fillOpacity:.95}).bindPopup(p).addTo(layer);
@@ -997,7 +1021,11 @@ const VENUES=[
  {name:'有明アリーナ',lat:35.643516,lng:139.794224,station:'有明テニスの森・新豊洲',url:'https://ariake-arena.tokyo/',mapSource:'https://www.navitime.co.jp/poi?spot=02301-e00001'},
  {name:'東京ガーデンシアター',lat:35.637789,lng:139.792096,station:'有明・国際展示場',url:'https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/',mapSource:'https://www.navitime.co.jp/poi?spot=02301-t11180'},
  {name:'神宮球場',lat:35.674553,lng:139.717122,station:'外苑前・信濃町',url:'https://www.jingu-stadium.com/event/',mapSource:'https://www.navitime.co.jp/poi?spot=02300-1008080'},
- {name:'東京国際フォーラム',lat:35.676628,lng:139.763769,station:'有楽町・東京',url:'',mapSource:'https://www.navitime.co.jp/poi?spot=02301-1403178'}
+ {name:'東京国際フォーラム',lat:35.676628,lng:139.763769,station:'有楽町・東京',url:'https://www.t-i-forum.co.jp/visitors/event/'},
+ {name:'国立競技場',lat:35.6779,lng:139.7146,station:'国立競技場・千駄ケ谷',url:'https://jns-e.com/calendar/'},
+ {name:'両国国技館',lat:35.6969,lng:139.7932,station:'両国',url:'https://kokugikan.sumo.or.jp/Schedule/show/'},
+ {name:'東京ビッグサイト',lat:35.6300,lng:139.7942,station:'東京ビッグサイト・国際展示場',url:'https://www.bigsight.jp/visitor/event/'},
+ {name:'国立代々木競技場',lat:35.6675,lng:139.7002,station:'原宿・明治神宮前',url:'https://www.jpnsport.go.jp/yoyogi/event/1st.html'}
 ];
 const EVENT_KEY=KEY+'-event-ledger-v28';
 const SEEDS=[
@@ -1041,7 +1069,86 @@ function saveEvents(next){
   const raw=JSON.stringify(next);localStorage.setItem(EVENT_KEY,raw);eventRaw=raw;eventList=next;return true;
  }catch(e){alert('イベントを保存できませんでした。');return false;}
 }
-function eventRange(day){const today=japanDay(),tomorrow=japanDay(Date.now()+86400000);return eventList.filter(e=>day==='all'||day==='today'&&e.date===today||day==='tomorrow'&&e.date===tomorrow||day==='both'&&(e.date===today||e.date===tomorrow)).sort((a,b)=>eventEnd(a)-eventEnd(b)||a.name.localeCompare(b.name));}
+// Official event feed is separate from personal local records.
+const EVENT_FEED_KEY=KEY+'-event-feed-v30',EVENT_HIDE_KEY=KEY+'-event-hide-v30';
+const EMBEDDED_FEED={"schema":1,"generatedAt":"2026-12-27T13:14:44+09:00","from":"2026-12-27","through":"2026-12-30","sources":[{"venue":"東京ドーム","url":"https://www.tokyo-dome.co.jp/dome/event","status":"ok","count":2},{"venue":"日本武道館","url":"https://www.nipponbudokan.or.jp/event/","status":"ok","count":4},{"venue":"有明アリーナ","url":"https://ariake-arena.tokyo/event/","status":"ok","count":2},{"venue":"東京ガーデンシアター","url":"https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/","status":"ok","count":4},{"venue":"国立代々木競技場","url":"https://www.jpnsport.go.jp/yoyogi/event/1st.html","status":"error","count":0},{"venue":"東京ビッグサイト","url":"https://www.bigsight.jp/visitor/event/","status":"partial","count":2},{"venue":"神宮球場","url":"https://www.jingu-stadium.com/event/?vm=r","status":"manual","count":0},{"venue":"両国国技館","url":"https://kokugikan.sumo.or.jp/Schedule/show/","status":"manual","count":0},{"venue":"東京国際フォーラム","url":"https://www.t-i-forum.co.jp/visitors/event/","status":"partial","count":4},{"venue":"国立競技場","url":"https://jns-e.com/calendar/","status":"ok","count":1}],"events":[{"id":"auto-f688567f5d4d1b03fbcdcd79","date":"2026-12-27","venue":"有明アリーナ","name":"L'Arc-en-Ciel 35th L'Anniversary TOUR","start":"16:00","minutes":150,"category":"コンサート","endKind":"推定","url":"https://ariake-arena.tokyo/event/","checked":"2026-12-27","cancelled":false},{"id":"auto-d4d9a4497dd29c5b4fe17e13","date":"2026-12-27","venue":"東京国際フォーラム","name":"林ゆうき〜劇伴食堂 肆","start":"16:30","minutes":150,"category":"イベント","endKind":"推定","url":"https://www.t-i-forum.co.jp/visitors/event/detail.html?id=20261227_0521","checked":"2026-12-27","cancelled":false},{"id":"auto-ba2333057167c8add55ade37","date":"2026-12-27","venue":"東京ガーデンシアター","name":"【速報】しまさかでバースデーイベントやるってよwww >>10th anniversary 〜Present For You〜","start":"17:00","minutes":150,"category":"コンサート","endKind":"推定","url":"https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/5656/","checked":"2026-12-27","cancelled":false},{"id":"auto-24b50f9b8a72f84f14c6e33d","date":"2026-12-27","venue":"東京国際フォーラム","name":"大神 20周年記念コンサート ~大神 音絵巻~","start":"17:00","minutes":150,"category":"イベント","endKind":"推定","url":"https://www.t-i-forum.co.jp/visitors/event/detail.html?id=20261227_0424","checked":"2026-12-27","cancelled":false},{"id":"auto-97c6eec729db0437ecbd74b3","date":"2026-12-27","venue":"日本武道館","name":"TK from 凛として時雨","start":"18:00","minutes":150,"category":"イベント","endKind":"推定","url":"https://www.nipponbudokan.or.jp/event/","checked":"2026-12-27","cancelled":false},{"id":"auto-5d778e7f08ab9b9d897e4468","date":"2026-12-28","venue":"国立競技場","name":"第105回全国高校サッカー選手権大会 開会式・開幕戦","start":"14:30","minutes":180,"category":"スポーツ","endKind":"推定","url":"https://jns-e.com/calendar/","checked":"2026-12-27","cancelled":false},{"id":"auto-3441089ed65a2ebf43595f78","date":"2026-12-28","venue":"東京ガーデンシアター","name":"KURE 5-56 Presents Rockon Social Club Tour 2026 WARRIORS","start":"18:00","minutes":150,"category":"コンサート","endKind":"推定","url":"https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/5608/","checked":"2026-12-27","cancelled":false},{"id":"auto-9d006c1338ea3997ce2f64f3","date":"2026-12-28","venue":"日本武道館","name":"THE YELLOW MONKEY","start":"18:30","minutes":150,"category":"イベント","endKind":"推定","url":"https://www.nipponbudokan.or.jp/event/","checked":"2026-12-27","cancelled":false},{"id":"auto-659b1d60c60224f061ad19a6","date":"2026-12-29","venue":"東京ビッグサイト","name":"コミックマーケット109","start":"10:30","minutes":390,"category":"展示会","endKind":"公式終了予定","url":"https://www.bigsight.jp/visitor/event/","checked":"2026-12-27","cancelled":false},{"id":"auto-033e31ae7f564f770d7c0248","date":"2026-12-29","venue":"有明アリーナ","name":"STARZ 2026","start":"14:00","minutes":150,"category":"コンサート","endKind":"推定","url":"https://ariake-arena.tokyo/event/","checked":"2026-12-27","cancelled":false},{"id":"auto-4d0f81253da1b648bd307d84","date":"2026-12-29","venue":"東京ドーム","name":"Hey! Say! JUMP DOME TOUR 2026-2027 Juliet","start":"17:00","minutes":150,"category":"コンサート","endKind":"推定","url":"https://www.tokyo-dome.co.jp/dome/event?date=2026-12","checked":"2026-12-27","cancelled":false},{"id":"auto-d904c8389e60ef922e74a2ab","date":"2026-12-29","venue":"日本武道館","name":"BUCK∞TICK","start":"18:30","minutes":150,"category":"イベント","endKind":"推定","url":"https://www.nipponbudokan.or.jp/event/","checked":"2026-12-27","cancelled":false},{"id":"auto-99cfd642f6096a46abab42d5","date":"2026-12-30","venue":"東京ガーデンシアター","name":"DAIBAKUSHOW 2026","start":"10:00","minutes":150,"category":"コンサート","endKind":"推定","url":"https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/6031/","checked":"2026-12-27","cancelled":false},{"id":"auto-a9c118be142f0f5e7e8dec71","date":"2026-12-30","venue":"東京ビッグサイト","name":"コミックマーケット109","start":"10:30","minutes":390,"category":"展示会","endKind":"公式終了予定","url":"https://www.bigsight.jp/visitor/event/","checked":"2026-12-27","cancelled":false},{"id":"auto-edff93fbc4530a8964fb2f97","date":"2026-12-30","venue":"東京国際フォーラム","name":"「ドラゴンクエスト」ウインドオーケストラコンサート","start":"13:00","minutes":150,"category":"イベント","endKind":"推定","url":"https://www.t-i-forum.co.jp/visitors/event/detail.html?id=20261230_0714","checked":"2026-12-27","cancelled":false},{"id":"auto-7a396614fc1a2a634ebfe521","date":"2026-12-30","venue":"東京ガーデンシアター","name":"DAIBAKUSHOW 2026","start":"16:30","minutes":150,"category":"コンサート","endKind":"推定","url":"https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/6031/","checked":"2026-12-27","cancelled":false},{"id":"auto-0f7f266706c38aa021fcb80c","date":"2026-12-30","venue":"東京国際フォーラム","name":"「ドラゴンクエスト」ウインドオーケストラコンサート","start":"16:30","minutes":150,"category":"イベント","endKind":"推定","url":"https://www.t-i-forum.co.jp/visitors/event/detail.html?id=20261230_0714","checked":"2026-12-27","cancelled":false},{"id":"auto-c0a1d04ab9833a3307556182","date":"2026-12-30","venue":"東京ドーム","name":"Hey! Say! JUMP DOME TOUR 2026-2027 Juliet","start":"17:00","minutes":150,"category":"コンサート","endKind":"推定","url":"https://www.tokyo-dome.co.jp/dome/event?date=2026-12","checked":"2026-12-27","cancelled":false},{"id":"auto-98c08662f186d6adeb683059","date":"2026-12-30","venue":"日本武道館","name":"布袋寅泰","start":"18:00","minutes":150,"category":"イベント","endKind":"推定","url":"https://www.nipponbudokan.or.jp/event/","checked":"2026-12-27","cancelled":false}]};
+let eventFeed=null,autoRows=[],hiddenEvents=new Set(),eventRefreshRunning=false,eventLastAttempt=0,eventFeedMessage='';
+function validFeed(data){
+ if(!data||data.schema!==1||!Number.isFinite(Date.parse(data.generatedAt))||!dateValid(data.from)||!dateValid(data.through)||data.through<data.from||!Array.isArray(data.events)||data.events.length>1000||!Array.isArray(data.sources)||data.sources.length>30)throw Error('invalid feed');
+ const rows=data.events.map(e=>{
+  if(typeof e.id!=='string'||!/^auto-[0-9a-f]{24}$/.test(e.id)||e.date<data.from||e.date>data.through||!VENUES.some(v=>v.name===e.venue))throw Error('invalid event');
+  return normalizeEvent(e);
+ });
+ const sources=data.sources.map(q=>{
+  if(!q||typeof q.venue!=='string'||!VENUES.some(v=>v.name===q.venue)||!['ok','partial','error','manual'].includes(q.status)||!Number.isInteger(q.count)||q.count<0)throw Error('invalid source');
+  return {venue:q.venue,status:q.status,count:q.count,url:eventUrl(q.url)};
+ });
+ return {...data,events:rows,sources};
+}
+function useEventFeed(data,persist=false){
+ const value=validFeed(data);
+ if(eventFeed&&Date.parse(value.generatedAt)<Date.parse(eventFeed.generatedAt))return false;
+ eventFeed=value;autoRows=value.events;
+ if(persist)try{localStorage.setItem(EVENT_FEED_KEY,JSON.stringify(value));}catch(e){eventFeedMessage='端末に最新イベントを保存できませんでした。';}
+ return true;
+}
+try{useEventFeed(EMBEDDED_FEED);}catch(e){}
+try{const old=JSON.parse(localStorage.getItem(EVENT_FEED_KEY)||'null');if(old)useEventFeed(old);}catch(e){}
+try{const ids=JSON.parse(localStorage.getItem(EVENT_HIDE_KEY)||'[]');if(Array.isArray(ids))hiddenEvents=new Set(ids.filter(x=>typeof x==='string'&&x.startsWith('auto-')));}catch(e){}
+function equivalentEvent(a,b){return a.id===b.id||a.date===b.date&&a.venue===b.venue&&a.name===b.name&&a.start===b.start;}
+function combinedEvents(){return [...eventList,...autoRows.filter(a=>!hiddenEvents.has(a.id)&&!eventList.some(b=>equivalentEvent(a,b)))];}
+function saveEventOverride(e){return saveEvents(eventList.some(x=>x.id===e.id)?eventList.map(x=>x.id===e.id?e:x):[...eventList,e]);}
+function deleteEvent(e){
+ if(!eventStorageOK)return false;
+ const autoMatches=autoRows.filter(a=>equivalentEvent(a,e)).map(a=>a.id);
+ if(e.id.startsWith('auto-'))autoMatches.push(e.id);
+ if(autoMatches.length){
+  const next=new Set([...hiddenEvents,...autoMatches]);try{localStorage.setItem(EVENT_HIDE_KEY,JSON.stringify([...next]));hiddenEvents=next;}catch(err){alert('イベント削除を保存できませんでした。');return false;}
+ }
+ if(eventList.some(x=>x.id===e.id))return saveEvents(eventList.filter(x=>x.id!==e.id));
+ return true;
+}
+function renderEventFeedStatus(){
+ const el=$('eventFeedStatus'),status=$('eventSources');if(!el||!status)return;
+ $('eventRefresh').disabled=eventRefreshRunning;$('eventRefresh').textContent=eventRefreshRunning?'確認中…':'↻ イベント更新';
+ const b=eventFeed;
+ let desc=b?'最終収集 '+csvDateTime(b.generatedAt).join(' ')+'\n対象 '+b.from+' ～ '+b.through:'自動収集データ未取得';
+ if(b&&b.through<japanDay())desc+='\n収集データの期限切れ';
+ else if(b&&Date.now()-Date.parse(b.generatedAt)>36*3600000)desc+='\n前回の収集から36時間以上経過';
+ if(eventFeedMessage)desc+='\n'+eventFeedMessage;
+ el.textContent=desc;
+ status.replaceChildren();
+ const labels={ok:'取得済み',partial:'一部取得・要確認',error:'取得失敗',manual:'公式サイトで確認'};
+ for(const v of VENUES){
+  const q=b?.sources.find(x=>x.venue===v.name);const r=node('div',undefined,'sub');
+  r.append(node('span',v.name+'：'+(q?labels[q.status]+(q.status!=='manual'?' '+q.count+'件':''):'未確認')+' '));
+  if(v.url)r.append(eventLink('公式',v.url,''));
+  status.append(r);
+ }
+}
+async function refreshEventFeed(force=false){
+ if(eventRefreshRunning||!force&&Date.now()-eventLastAttempt<15*60000)return;
+ eventLastAttempt=Date.now();eventRefreshRunning=true;eventFeedMessage='';renderEventFeedStatus();
+ if(navigator.onLine===false){eventFeedMessage='オフライン：保存済み予定を表示';eventRefreshRunning=false;renderEventFeedStatus();return;}
+ // GitHub Actions uses the repository raw file (GITHUB_TOKEN commits do not rebuild Pages).
+ const paths=['https://raw.githubusercontent.com/hidozayo/hido-musen-map/HEAD/events.json',new URL('events.json',window.location.href).href];
+ let success=false;
+ for(const raw of [...new Set(paths)]){
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);
+  try{
+   const url=new URL(raw);url.searchParams.set('_events',String(Date.now()));
+   const r=await fetch(url.href,{cache:'no-store',credentials:'omit',signal:ctrl.signal});
+   if(!r.ok)throw Error('HTTP');
+   const data=await r.json();
+   if(useEventFeed(data,true)){success=true;break;}
+  }catch(e){}finally{clearTimeout(timer);}
+ }
+ if(!success)eventFeedMessage='更新ファイルを取得できません。GitHubの自動収集設定を確認してください。保存済み予定は残しています。';
+ eventRefreshRunning=false;renderEvents();
+}
+$('eventRefresh').onclick=()=>refreshEventFeed(true);
+
+function eventRange(day){const today=japanDay(),tomorrow=japanDay(Date.now()+86400000);return combinedEvents().filter(e=>day==='all'||day==='today'&&e.date===today||day==='tomorrow'&&e.date===tomorrow||day==='both'&&(e.date===today||e.date===tomorrow)).sort((a,b)=>eventEnd(a)-eventEnd(b)||a.name.localeCompare(b.name));}
 function eventLink(label,url,cls='btn'){const a=node('a',label,cls);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
 function eventCountdown(e){const m=Math.ceil((eventEnd(e)-Date.now())/60000);return m>0?'あと '+Math.floor(m/60)+'時間'+pad(m%60)+'分':e.endKind==='公式終了予定'?'終了予定時刻を経過':'終了目安時刻を経過';}
 function eventCard(e){
@@ -1055,7 +1162,7 @@ function eventCard(e){
  if(e.station)card.append(node('p','最寄り駅：'+e.station,'sub'));
  if(e.lastTrain)card.append(node('p','終電メモ（手入力）：'+e.lastTrain,'sub'));
  if(e.memo)card.append(node('p',e.memo,'obs-text'));
- if(e.checked)card.append(node('small','公式開始時刻の確認日：'+e.checked+'（最新情報は公式で確認）','sub'));
+ if(e.checked)card.append(node('small','公式開始時刻の確認日：'+e.checked+(e.id.startsWith('auto-')?' ／ 自動収録':'')+'（最新情報は公式で確認）','sub'));
  if(!e.cancelled){
   const staff=node('details',undefined,'staff-details');staff.append(node('summary','終演後の時間帯（営業の参考）'),node('p','実際のスタッフの退勤時刻ではなく、終演目安から機械的に足した仮の時間帯です。','sub'));
   for(const [label,min,max] of [['終演後1〜1.5時間',60,90],['終演後2〜3時間',120,180],['終演後4〜6時間',240,360]])staff.append(node('div',label+'　'+eventClock(eventEnd(e)+min*60000,e.date)+'〜'+eventClock(eventEnd(e)+max*60000,e.date),'staff-line'));
@@ -1065,8 +1172,8 @@ function eventCard(e){
  if(e.lat!==null&&!e.cancelled)actions.append(eventLink('地図で開く','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.lat+','+e.lng)));
  if(e.url)actions.append(eventLink('公式情報',e.url));
  const edit=node('button','編集','btn');edit.onclick=()=>openEventEditor(e);
- const cancel=node('button',e.cancelled?'中止解除':'中止','btn danger');cancel.onclick=()=>{if(confirm(e.venue+'：'+(e.cancelled?'中止を解除しますか？':'中止として記録しますか？（公式情報を確認してください）'))&&saveEvents(eventList.map(x=>x.id===e.id?{...x,cancelled:!e.cancelled}:x)))renderEvents();};
- const del=node('button','削除','btn danger');del.onclick=()=>{if(confirm(e.name+' をイベント一覧から削除しますか？')&&saveEvents(eventList.filter(x=>x.id!==e.id)))renderEvents();};
+ const cancel=node('button',e.cancelled?'中止解除':'中止','btn danger');cancel.onclick=()=>{if(confirm(e.venue+'：'+(e.cancelled?'中止を解除しますか？':'中止として記録しますか？（公式情報を確認してください）'))&&saveEventOverride({...e,cancelled:!e.cancelled}))renderEvents();};
+ const del=node('button','削除','btn danger');del.onclick=()=>{if(confirm(e.name+' をイベント一覧から削除しますか？')&&deleteEvent(e))renderEvents();};
  actions.append(edit,cancel,del);card.append(actions);return card;
 }
 function initEventMap(){
@@ -1100,12 +1207,12 @@ function renderEvents(){
   host.append(node('h2',date===today?'今日　'+date:date===tomorrow?'明日　'+date:date,'event-day-label'));
   for(const e of list.filter(x=>x.date===date))host.append(eventCard(e));
  }
- if(!list.length)host.append(node('p','登録されたイベントはありません。公式日程を確認して追加するか、JSONを取り込んでください。','empty'));
+ if(!list.length)host.append(node('p','表示できるイベントはありません。取得状況を確認し、必要に応じて公式日程をご確認ください。','empty'));
  $('eventDataStatus').textContent=eventStorageOK?'登録 '+list.length+'件 ／ 中止 '+list.filter(e=>e.cancelled).length+'件':'イベントの保存データを読み込めません。上書きは停止しています。';
- const near=eventRange('both').filter(e=>!e.cancelled);const first=near.find(e=>eventEnd(e)>=Date.now());$('prepEventSummary').textContent=first?first.venue+' '+eventClock(eventEnd(first),first.date)+(first.endKind==='公式終了予定'?' 終了予定':' 終演目安')+(near.length>1?' ／ 全'+near.length+'件':''):near.length?'今日・明日の登録 '+near.length+'件':'今日・明日の登録なし';
+ renderEventFeedStatus();const near=eventRange('both').filter(e=>!e.cancelled);const first=near.find(e=>eventEnd(e)>=Date.now());$('prepEventSummary').textContent=first?first.venue+' '+eventClock(eventEnd(first),first.date)+(first.endKind==='公式終了予定'?' 終了予定':' 終演目安')+(near.length>1?' ／ 全'+near.length+'件':''):near.length?'今日・明日の登録 '+near.length+'件':'今日・明日の登録なし';
  if(!$('eventPage').classList.contains('hidden')){initEventMap();if(eventMap){eventMap.invalidateSize();renderEventMap(list);}}
 }
-function showEvents(){if(busy||tripBusy)return;showTab('eventPage');renderEvents();}
+function showEvents(){if(busy||tripBusy)return;showTab('eventPage');renderEvents();refreshEventFeed();}
 $('openEventsHome').onclick=showEvents;$('openEventsRecord').onclick=showEvents;
 $('eventFilter').onchange=()=>{eventDay=$('eventFilter').value;renderEvents();};
 const venueChoice=$('eventVenuePreset');for(const v of VENUES){const opt=node('option',v.name);opt.value=v.name;venueChoice.append(opt);}
@@ -1124,9 +1231,9 @@ $('eventAdd').onclick=()=>openEventEditor();
 $('eventClose').onclick=()=>$('eventDialog').close();
 $('eventForm').onsubmit=ev=>{
  ev.preventDefault();try{
-  const old=eventList.find(x=>x.id===eventEditId);
+  const old=combinedEvents().find(x=>x.id===eventEditId);
   const raw=Object.fromEntries(eventFields.map(k=>[k,$(eid(k)).value]));const item=normalizeEvent({...raw,id:old?.id||makeId(),cancelled:old?.cancelled||false,checked:old&&old.date===raw.date&&old.start===raw.start&&old.url===raw.url&&old.venue===raw.venue&&old.name===raw.name?old.checked:''});
-  const next=old?eventList.map(x=>x.id===old.id?item:x):[...eventList,item];
+  const next=eventList.some(x=>x.id===item.id)?eventList.map(x=>x.id===item.id?item:x):[...eventList,item];
   if(saveEvents(next)){$('eventDialog').close();renderEvents();}
  }catch(e){$('eventError').textContent=e.message||'入力を確認してください。';}
 };
@@ -1137,7 +1244,7 @@ $('eventImportForm').onsubmit=e=>{
   const raw=JSON.parse($('eventImportText').value);const rows=Array.isArray(raw)?raw:raw.events;
   if(!Array.isArray(rows)||rows.length<1||rows.length>1000)throw Error('1〜1000件のイベント配列を入力してください。');
   const list=rows.map(normalizeEvent),next=[...eventList];let added=0;
-  for(const x of list){if(next.some(y=>y.id===x.id||y.date===x.date&&y.venue===x.venue&&y.name===x.name&&y.start===x.start))continue;next.push(x);added++;}
+  for(const x of list){if([...next,...combinedEvents()].some(y=>y.id===x.id||y.date===x.date&&y.venue===x.venue&&y.name===x.name&&y.start===x.start))continue;next.push(x);added++;}
   if(!added){$('eventImportError').textContent='新規イベントはありません（重複は追加しません）。';return;}
   if(saveEvents(next)){$('eventImportDialog').close();renderEvents();alert(added+'件のイベントを追加しました。');}
  }catch(err){$('eventImportError').textContent=err.message||'JSON形式を確認してください。';}
@@ -1210,12 +1317,13 @@ function updateReportMode(){
 for(const [id,mode] of [['reportModeMain','main'],['reportModeHand','hand'],['reportModeGo','go']])$(id).onclick=()=>{if(!selectedReport())return;reportMode=mode;renderPlaceReport(selectedReport());updateReportMode();};
 function placeReportCsvRows(a,mode){
  const rows=placeReportRows(a,mode);
- return [[placeReportTitle(mode),localDay(new Date(a.start))],['出庫',fmt(a.start)],['帰庫',fmt(a.end)],...placeReportCounts(rows,mode),[],['番号','日時','種別','結果・営業状態','地点','記録方法','緯度','経度','GPS精度m','メモ'],...rows.map((r,i)=>[i+1,fmt(r.time),r.label,r.result,placeReportAddress(r),r.source,r.pos?.lat??'',r.pos?.lng??'',r.pos?.accuracy??'',r.memo])];
+ return [[placeReportTitle(mode),...csvFields(a.start,a.start).slice(0,2)],['出庫日',...csvFields(a.start,a.start).slice(0,2)],['出庫時刻',csvDateTime(a.start)[1]],['帰庫日',...csvFields(a.end,a.start).slice(0,2)],['帰庫時刻',csvDateTime(a.end)[1]],['曜日の基準','出庫日の曜日（深夜0時以降も同じ）'],...placeReportCounts(rows,mode),[],['番号','日付','曜日','時刻','種別','結果・営業状態','地点','記録方法','緯度','経度','GPS精度m','メモ'],...rows.map((r,i)=>[i+1,...csvFields(r.time,a.start),r.label,r.result,placeReportAddress(r),r.source,r.pos?.lat??'',r.pos?.lng??'',r.pos?.accuracy??'',r.memo])];
 }
 
 // 日付切替・カウントダウンは端末の時刻に従う。
-setInterval(()=>{if(!document.hidden&&!$('eventPage').classList.contains('hidden')&&!$('eventDialog').open&&!$('eventImportDialog').open)renderEvents();},60000);
+setInterval(()=>{if(!document.hidden&&!$('eventPage').classList.contains('hidden')&&!$('eventDialog').open&&!$('eventImportDialog').open){renderEvents();refreshEventFeed();}},60000);
+setTimeout(()=>refreshEventFeed(),1000);
 
-$('record').disabled=!storageOK;if(!storageOK)$('manual').disabled=true;updateShiftUI();render();showTab(activeShift?'home':'prep');document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAddressLookup();else{updateShiftUI();render();if(reportVisible())startAddressLookup();}});setInterval(()=>{if(activeShift&&!document.hidden)updateBreakUI();},1000);
+$('record').disabled=!storageOK;if(!storageOK)$('manual').disabled=true;updateShiftUI();render();showTab(activeShift?'home':'prep');document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAddressLookup();else{updateShiftUI();render();if(reportVisible())startAddressLookup();refreshEventFeed();}});setInterval(()=>{if(activeShift&&!document.hidden)updateBreakUI();},1000);
 
 </script></body></html>
