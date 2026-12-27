@@ -1,0 +1,317 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-27T13:38:03+09:00",
+  "from": "2026-12-27",
+  "through": "2026-12-30",
+  "sources": [
+    {
+      "venue": "東京ドーム",
+      "url": "https://www.tokyo-dome.co.jp/dome/event",
+      "status": "ok",
+      "count": 2
+    },
+    {
+      "venue": "日本武道館",
+      "url": "https://www.nipponbudokan.or.jp/event/",
+      "status": "ok",
+      "count": 4
+    },
+    {
+      "venue": "有明アリーナ",
+      "url": "https://ariake-arena.tokyo/event/",
+      "status": "ok",
+      "count": 2
+    },
+    {
+      "venue": "東京ガーデンシアター",
+      "url": "https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/",
+      "status": "ok",
+      "count": 4
+    },
+    {
+      "venue": "国立代々木競技場",
+      "url": "https://www.jpnsport.go.jp/yoyogi/event/1st.html",
+      "status": "error",
+      "count": 0
+    },
+    {
+      "venue": "東京ビッグサイト",
+      "url": "https://www.bigsight.jp/visitor/event/",
+      "status": "partial",
+      "count": 2
+    },
+    {
+      "venue": "神宮球場",
+      "url": "https://www.jingu-stadium.com/event/?vm=r",
+      "status": "manual",
+      "count": 0
+    },
+    {
+      "venue": "両国国技館",
+      "url": "https://kokugikan.sumo.or.jp/Schedule/show/",
+      "status": "manual",
+      "count": 0
+    },
+    {
+      "venue": "東京国際フォーラム",
+      "url": "https://www.t-i-forum.co.jp/visitors/event/",
+      "status": "partial",
+      "count": 4
+    },
+    {
+      "venue": "国立競技場",
+      "url": "https://jns-e.com/calendar/",
+      "status": "ok",
+      "count": 1
+    }
+  ],
+  "events": [
+    {
+      "id": "auto-f688567f5d4d1b03fbcdcd79",
+      "date": "2026-12-27",
+      "venue": "有明アリーナ",
+      "name": "L'Arc-en-Ciel 35th L'Anniversary TOUR",
+      "start": "16:00",
+      "minutes": 150,
+      "category": "コンサート",
+      "endKind": "推定",
+      "url": "https://ariake-arena.tokyo/event/",
+      "checked": "2026-12-27",
+      "cancelled": false
+    },
+    {
+      "id": "auto-d4d9a4497dd29c5b4fe17e13",
+      "date": "2026-12-27",
+      "venue": "東京国際フォーラム",
+      "name": "林ゆうき〜劇伴食堂 肆",
+      "start": "16:30",
+      "minutes": 150,
+      "category": "イベント",
+      "endKind": "推定",
+      "url": "https://www.t-i-forum.co.jp/visitors/event/detail.html?id=20261227_0521",
+      "checked": "2026-12-27",
+      "cancelled": false
+    },
+    {
+      "id": "auto-ba2333057167c8add55ade37",
+      "date": "2026-12-27",
+      "venue": "東京ガーデンシアター",
+      "name": "【速報】しまさかでバースデーイベントやるってよwww >>10th anniversary 〜Present For You〜",
+      "start": "17:00",
+      "minutes": 150,
+      "category": "コンサート",
+      "endKind": "推定",
+      "url": "https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/5656/",
+      "checked": "2026-12-27",
+      "cancelled": false
+    },
+    {
+      "id": "auto-24b50f9b8a72f84f14c6e33d",
+      "date": "2026-12-27",
+      "venue": "東京国際フォーラム",
+      "name": "大神 20周年記念コンサート ~大神 音絵巻~",
+      "start": "17:00",
+      "minutes": 150,
+      "category": "イベント",
+      "endKind": "推定",
+      "url": "https://www.t-i-forum.co.jp/visitors/event/detail.html?id=20261227_0424",
+      "checked": "2026-12-27",
+      "cancelled": false
+    },
+    {
+      "id": "auto-97c6eec729db0437ecbd74b3",
+      "date": "2026-12-27",
+      "venue": "日本武道館",
+      "name": "TK from 凛として時雨",
+      "start": "18:00",
+      "minutes": 150,
+      "category": "イベント",
+      "endKind": "推定",
+      "url": "https://www.nipponbudokan.or.jp/event/",
+      "checked": "2026-12-27",
+      "cancelled": false
+    },
+    {
+      "id": "auto-5d778e7f08ab9b9d897e4468",
+      "date": "2026-12-28",
+      "venue": "国立競技場",
+      "name": "第105回全国高校サッカー選手権大会 開会式・開幕戦",
+      "start": "14:30",
+      "minutes": 180,
+      "category": "スポーツ",
+      "endKind": "推定",
+      "url": "https://jns-e.com/calendar/",
+      "checked": "2026-12-27",
+      "cancelled": false
+    },
+    {
+      "id": "auto-3441089ed65a2ebf43595f78",
+      "date": "2026-12-28",
+      "venue": "東京ガーデンシアター",
+      "name": "KURE 5-56 Presents Rockon Social Club Tour 2026 WARRIORS",
+      "start": "18:00",
+      "minutes": 150,
+      "category": "コンサート",
+      "endKind": "推定",
+      "url": "https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/5608/",
+      "checked": "2026-12-27",
+      "cancelled": false
+    },
+    {
+      "id": "auto-9d006c1338ea3997ce2f64f3",
+      "date": "2026-12-28",
+      "venue": "日本武道館",
+      "name": "THE YELLOW MONKEY",
+      "start": "18:30",
+      "minutes": 150,
+      "category": "イベント",
+      "endKind": "推定",
+      "url": "https://www.nipponbudokan.or.jp/event/",
+      "checked": "2026-12-27",
+      "cancelled": false
+    },
+    {
+      "id": "auto-659b1d60c60224f061ad19a6",
+      "date": "2026-12-29",
+      "venue": "東京ビッグサイト",
+      "name": "コミックマーケット109",
+      "start": "10:30",
+      "minutes": 390,
+      "category": "展示会",
+      "endKind": "公式終了予定",
+      "url": "https://www.bigsight.jp/visitor/event/",
+      "checked": "2026-12-27",
+      "cancelled": false
+    },
+    {
+      "id": "auto-033e31ae7f564f770d7c0248",
+      "date": "2026-12-29",
+      "venue": "有明アリーナ",
+      "name": "STARZ 2026",
+      "start": "14:00",
+      "minutes": 150,
+      "category": "コンサート",
+      "endKind": "推定",
+      "url": "https://ariake-arena.tokyo/event/",
+      "checked": "2026-12-27",
+      "cancelled": false
+    },
+    {
+      "id": "auto-4d0f81253da1b648bd307d84",
+      "date": "2026-12-29",
+      "venue": "東京ドーム",
+      "name": "Hey! Say! JUMP DOME TOUR 2026-2027 Juliet",
+      "start": "17:00",
+      "minutes": 150,
+      "category": "コンサート",
+      "endKind": "推定",
+      "url": "https://www.tokyo-dome.co.jp/dome/event?date=2026-12",
+      "checked": "2026-12-27",
+      "cancelled": false
+    },
+    {
+      "id": "auto-d904c8389e60ef922e74a2ab",
+      "date": "2026-12-29",
+      "venue": "日本武道館",
+      "name": "BUCK∞TICK",
+      "start": "18:30",
+      "minutes": 150,
+      "category": "イベント",
+      "endKind": "推定",
+      "url": "https://www.nipponbudokan.or.jp/event/",
+      "checked": "2026-12-27",
+      "cancelled": false
+    },
+    {
+      "id": "auto-99cfd642f6096a46abab42d5",
+      "date": "2026-12-30",
+      "venue": "東京ガーデンシアター",
+      "name": "DAIBAKUSHOW 2026",
+      "start": "10:00",
+      "minutes": 150,
+      "category": "コンサート",
+      "endKind": "推定",
+      "url": "https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/6031/",
+      "checked": "2026-12-27",
+      "cancelled": false
+    },
+    {
+      "id": "auto-a9c118be142f0f5e7e8dec71",
+      "date": "2026-12-30",
+      "venue": "東京ビッグサイト",
+      "name": "コミックマーケット109",
+      "start": "10:30",
+      "minutes": 390,
+      "category": "展示会",
+      "endKind": "公式終了予定",
+      "url": "https://www.bigsight.jp/visitor/event/",
+      "checked": "2026-12-27",
+      "cancelled": false
+    },
+    {
+      "id": "auto-edff93fbc4530a8964fb2f97",
+      "date": "2026-12-30",
+      "venue": "東京国際フォーラム",
+      "name": "「ドラゴンクエスト」ウインドオーケストラコンサート",
+      "start": "13:00",
+      "minutes": 150,
+      "category": "イベント",
+      "endKind": "推定",
+      "url": "https://www.t-i-forum.co.jp/visitors/event/detail.html?id=20261230_0714",
+      "checked": "2026-12-27",
+      "cancelled": false
+    },
+    {
+      "id": "auto-7a396614fc1a2a634ebfe521",
+      "date": "2026-12-30",
+      "venue": "東京ガーデンシアター",
+      "name": "DAIBAKUSHOW 2026",
+      "start": "16:30",
+      "minutes": 150,
+      "category": "コンサート",
+      "endKind": "推定",
+      "url": "https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/6031/",
+      "checked": "2026-12-27",
+      "cancelled": false
+    },
+    {
+      "id": "auto-0f7f266706c38aa021fcb80c",
+      "date": "2026-12-30",
+      "venue": "東京国際フォーラム",
+      "name": "「ドラゴンクエスト」ウインドオーケストラコンサート",
+      "start": "16:30",
+      "minutes": 150,
+      "category": "イベント",
+      "endKind": "推定",
+      "url": "https://www.t-i-forum.co.jp/visitors/event/detail.html?id=20261230_0714",
+      "checked": "2026-12-27",
+      "cancelled": false
+    },
+    {
+      "id": "auto-c0a1d04ab9833a3307556182",
+      "date": "2026-12-30",
+      "venue": "東京ドーム",
+      "name": "Hey! Say! JUMP DOME TOUR 2026-2027 Juliet",
+      "start": "17:00",
+      "minutes": 150,
+      "category": "コンサート",
+      "endKind": "推定",
+      "url": "https://www.tokyo-dome.co.jp/dome/event?date=2026-12",
+      "checked": "2026-12-27",
+      "cancelled": false
+    },
+    {
+      "id": "auto-98c08662f186d6adeb683059",
+      "date": "2026-12-30",
+      "venue": "日本武道館",
+      "name": "布袋寅泰",
+      "start": "18:00",
+      "minutes": 150,
+      "category": "イベント",
+      "endKind": "推定",
+      "url": "https://www.nipponbudokan.or.jp/event/",
+      "checked": "2026-12-27",
+      "cancelled": false
+    }
+  ]
+}
