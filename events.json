@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-29T19:06:39+09:00",
-  "from": "2026-12-29",
-  "through": "2027-01-01",
+  "generatedAt": "2026-12-30T05:58:14+09:00",
+  "from": "2026-12-30",
+  "through": "2027-01-02",
   "sources": [
     {
       "venue": "東京ドーム",
       "url": "https://www.tokyo-dome.co.jp/dome/event",
       "status": "ok",
-      "count": 4
+      "count": 3
     },
     {
       "venue": "日本武道館",
@@ -20,7 +20,7 @@
       "venue": "有明アリーナ",
       "url": "https://ariake-arena.tokyo/event/",
       "status": "ok",
-      "count": 2
+      "count": 1
     },
     {
       "venue": "東京ガーデンシアター",
@@ -38,7 +38,7 @@
       "venue": "東京ビッグサイト",
       "url": "https://www.bigsight.jp/visitor/event/",
       "status": "partial",
-      "count": 3
+      "count": 2
     },
     {
       "venue": "神宮球場",
@@ -67,58 +67,6 @@
   ],
   "events": [
     {
-      "id": "auto-659b1d60c60224f061ad19a6",
-      "date": "2026-12-29",
-      "venue": "東京ビッグサイト",
-      "name": "コミックマーケット109",
-      "start": "10:30",
-      "minutes": 390,
-      "category": "展示会",
-      "endKind": "公式終了予定",
-      "url": "https://www.bigsight.jp/visitor/event/",
-      "checked": "2026-12-29",
-      "cancelled": false
-    },
-    {
-      "id": "auto-033e31ae7f564f770d7c0248",
-      "date": "2026-12-29",
-      "venue": "有明アリーナ",
-      "name": "STARZ 2026",
-      "start": "14:00",
-      "minutes": 150,
-      "category": "コンサート",
-      "endKind": "推定",
-      "url": "https://ariake-arena.tokyo/event/",
-      "checked": "2026-12-29",
-      "cancelled": false
-    },
-    {
-      "id": "auto-4d0f81253da1b648bd307d84",
-      "date": "2026-12-29",
-      "venue": "東京ドーム",
-      "name": "Hey! Say! JUMP DOME TOUR 2026-2027 Juliet",
-      "start": "17:00",
-      "minutes": 150,
-      "category": "コンサート",
-      "endKind": "推定",
-      "url": "https://www.tokyo-dome.co.jp/dome/event?date=2026-12",
-      "checked": "2026-12-29",
-      "cancelled": false
-    },
-    {
-      "id": "auto-d904c8389e60ef922e74a2ab",
-      "date": "2026-12-29",
-      "venue": "日本武道館",
-      "name": "BUCK∞TICK",
-      "start": "18:30",
-      "minutes": 150,
-      "category": "イベント",
-      "endKind": "推定",
-      "url": "https://www.nipponbudokan.or.jp/event/",
-      "checked": "2026-12-29",
-      "cancelled": false
-    },
-    {
       "id": "auto-99cfd642f6096a46abab42d5",
       "date": "2026-12-30",
       "venue": "東京ガーデンシアター",
@@ -128,7 +76,7 @@
       "category": "コンサート",
       "endKind": "推定",
       "url": "https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/6031/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "cancelled": false
     },
     {
@@ -141,7 +89,7 @@
       "category": "展示会",
       "endKind": "公式終了予定",
       "url": "https://www.bigsight.jp/visitor/event/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "cancelled": false
     },
     {
@@ -154,7 +102,7 @@
       "category": "イベント",
       "endKind": "推定",
       "url": "https://www.t-i-forum.co.jp/visitors/event/detail.html?id=20261230_0714",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "cancelled": false
     },
     {
@@ -167,7 +115,7 @@
       "category": "コンサート",
       "endKind": "推定",
       "url": "https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/6031/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "cancelled": false
     },
     {
@@ -180,7 +128,7 @@
       "category": "イベント",
       "endKind": "推定",
       "url": "https://www.t-i-forum.co.jp/visitors/event/detail.html?id=20261230_0714",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "cancelled": false
     },
     {
@@ -193,7 +141,7 @@
       "category": "コンサート",
       "endKind": "推定",
       "url": "https://www.tokyo-dome.co.jp/dome/event?date=2026-12",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "cancelled": false
     },
     {
@@ -206,7 +154,7 @@
       "category": "イベント",
       "endKind": "推定",
       "url": "https://www.nipponbudokan.or.jp/event/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "cancelled": false
     },
     {
@@ -219,7 +167,7 @@
       "category": "展示会",
       "endKind": "公式終了予定",
       "url": "https://www.bigsight.jp/visitor/event/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "cancelled": false
     },
     {
@@ -232,7 +180,7 @@
       "category": "コンサート",
       "endKind": "推定",
       "url": "https://ariake-arena.tokyo/event/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "cancelled": false
     },
     {
@@ -245,7 +193,7 @@
       "category": "イベント",
       "endKind": "推定",
       "url": "https://www.nipponbudokan.or.jp/event/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "cancelled": false
     },
     {
@@ -258,7 +206,7 @@
       "category": "コンサート",
       "endKind": "推定",
       "url": "https://www.tokyo-dome.co.jp/dome/event?date=2026-12",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "cancelled": false
     },
     {
@@ -271,7 +219,7 @@
       "category": "イベント",
       "endKind": "推定",
       "url": "https://www.t-i-forum.co.jp/visitors/event/detail.html?id=20261231_0623",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "cancelled": false
     },
     {
@@ -284,7 +232,7 @@
       "category": "イベント",
       "endKind": "推定",
       "url": "https://www.nipponbudokan.or.jp/event/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "cancelled": false
     },
     {
@@ -297,7 +245,20 @@
       "category": "コンサート",
       "endKind": "推定",
       "url": "https://www.tokyo-dome.co.jp/dome/event?date=2027-01",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
+      "cancelled": false
+    },
+    {
+      "id": "auto-a0ddbf60265e0ae1bb3852c1",
+      "date": "2027-01-02",
+      "venue": "日本武道館",
+      "name": "清水ミチコ",
+      "start": "16:00",
+      "minutes": 150,
+      "category": "イベント",
+      "endKind": "推定",
+      "url": "https://www.nipponbudokan.or.jp/event/",
+      "checked": "2026-12-30",
       "cancelled": false
     }
   ]
