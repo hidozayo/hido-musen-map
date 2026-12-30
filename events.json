@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-30T19:01:56+09:00",
-  "from": "2026-12-30",
-  "through": "2027-01-02",
+  "generatedAt": "2026-12-31T05:57:21+09:00",
+  "from": "2026-12-31",
+  "through": "2027-01-03",
   "sources": [
     {
       "venue": "東京ドーム",
@@ -26,7 +26,7 @@
       "venue": "東京ガーデンシアター",
       "url": "https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/",
       "status": "ok",
-      "count": 2
+      "count": 0
     },
     {
       "venue": "国立代々木競技場",
@@ -38,7 +38,7 @@
       "venue": "東京ビッグサイト",
       "url": "https://www.bigsight.jp/visitor/event/",
       "status": "partial",
-      "count": 2
+      "count": 1
     },
     {
       "venue": "神宮球場",
@@ -56,7 +56,7 @@
       "venue": "東京国際フォーラム",
       "url": "https://www.t-i-forum.co.jp/visitors/event/",
       "status": "partial",
-      "count": 3
+      "count": 1
     },
     {
       "venue": "国立競技場",
@@ -67,97 +67,6 @@
   ],
   "events": [
     {
-      "id": "auto-99cfd642f6096a46abab42d5",
-      "date": "2026-12-30",
-      "venue": "東京ガーデンシアター",
-      "name": "DAIBAKUSHOW 2026",
-      "start": "10:00",
-      "minutes": 150,
-      "category": "コンサート",
-      "endKind": "推定",
-      "url": "https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/6031/",
-      "checked": "2026-12-30",
-      "cancelled": false
-    },
-    {
-      "id": "auto-a9c118be142f0f5e7e8dec71",
-      "date": "2026-12-30",
-      "venue": "東京ビッグサイト",
-      "name": "コミックマーケット109",
-      "start": "10:30",
-      "minutes": 390,
-      "category": "展示会",
-      "endKind": "公式終了予定",
-      "url": "https://www.bigsight.jp/visitor/event/",
-      "checked": "2026-12-30",
-      "cancelled": false
-    },
-    {
-      "id": "auto-edff93fbc4530a8964fb2f97",
-      "date": "2026-12-30",
-      "venue": "東京国際フォーラム",
-      "name": "「ドラゴンクエスト」ウインドオーケストラコンサート",
-      "start": "13:00",
-      "minutes": 150,
-      "category": "イベント",
-      "endKind": "推定",
-      "url": "https://www.t-i-forum.co.jp/visitors/event/detail.html?id=20261230_0714",
-      "checked": "2026-12-30",
-      "cancelled": false
-    },
-    {
-      "id": "auto-7a396614fc1a2a634ebfe521",
-      "date": "2026-12-30",
-      "venue": "東京ガーデンシアター",
-      "name": "DAIBAKUSHOW 2026",
-      "start": "16:30",
-      "minutes": 150,
-      "category": "コンサート",
-      "endKind": "推定",
-      "url": "https://www.shopping-sumitomo-rd.com/tokyo_garden_theater/schedule/6031/",
-      "checked": "2026-12-30",
-      "cancelled": false
-    },
-    {
-      "id": "auto-0f7f266706c38aa021fcb80c",
-      "date": "2026-12-30",
-      "venue": "東京国際フォーラム",
-      "name": "「ドラゴンクエスト」ウインドオーケストラコンサート",
-      "start": "16:30",
-      "minutes": 150,
-      "category": "イベント",
-      "endKind": "推定",
-      "url": "https://www.t-i-forum.co.jp/visitors/event/detail.html?id=20261230_0714",
-      "checked": "2026-12-30",
-      "cancelled": false
-    },
-    {
-      "id": "auto-c0a1d04ab9833a3307556182",
-      "date": "2026-12-30",
-      "venue": "東京ドーム",
-      "name": "Hey! Say! JUMP DOME TOUR 2026-2027 Juliet",
-      "start": "17:00",
-      "minutes": 150,
-      "category": "コンサート",
-      "endKind": "推定",
-      "url": "https://www.tokyo-dome.co.jp/dome/event?date=2026-12",
-      "checked": "2026-12-30",
-      "cancelled": false
-    },
-    {
-      "id": "auto-98c08662f186d6adeb683059",
-      "date": "2026-12-30",
-      "venue": "日本武道館",
-      "name": "布袋寅泰",
-      "start": "18:00",
-      "minutes": 150,
-      "category": "イベント",
-      "endKind": "推定",
-      "url": "https://www.nipponbudokan.or.jp/event/",
-      "checked": "2026-12-30",
-      "cancelled": false
-    },
-    {
       "id": "auto-54cff56b2b4c297b9798091b",
       "date": "2026-12-31",
       "venue": "東京ビッグサイト",
@@ -167,7 +76,7 @@
       "category": "展示会",
       "endKind": "公式終了予定",
       "url": "https://www.bigsight.jp/visitor/event/",
-      "checked": "2026-12-30",
+      "checked": "2026-12-31",
       "cancelled": false
     },
     {
@@ -180,7 +89,7 @@
       "category": "コンサート",
       "endKind": "推定",
       "url": "https://ariake-arena.tokyo/event/",
-      "checked": "2026-12-30",
+      "checked": "2026-12-31",
       "cancelled": false
     },
     {
@@ -193,7 +102,7 @@
       "category": "イベント",
       "endKind": "推定",
       "url": "https://www.nipponbudokan.or.jp/event/",
-      "checked": "2026-12-30",
+      "checked": "2026-12-31",
       "cancelled": false
     },
     {
@@ -206,7 +115,7 @@
       "category": "コンサート",
       "endKind": "推定",
       "url": "https://www.tokyo-dome.co.jp/dome/event?date=2026-12",
-      "checked": "2026-12-30",
+      "checked": "2026-12-31",
       "cancelled": false
     },
     {
@@ -219,7 +128,7 @@
       "category": "イベント",
       "endKind": "推定",
       "url": "https://www.t-i-forum.co.jp/visitors/event/detail.html?id=20261231_0623",
-      "checked": "2026-12-30",
+      "checked": "2026-12-31",
       "cancelled": false
     },
     {
@@ -232,7 +141,7 @@
       "category": "イベント",
       "endKind": "推定",
       "url": "https://www.nipponbudokan.or.jp/event/",
-      "checked": "2026-12-30",
+      "checked": "2026-12-31",
       "cancelled": false
     },
     {
@@ -245,7 +154,7 @@
       "category": "コンサート",
       "endKind": "推定",
       "url": "https://www.tokyo-dome.co.jp/dome/event?date=2027-01",
-      "checked": "2026-12-30",
+      "checked": "2026-12-31",
       "cancelled": false
     },
     {
@@ -258,7 +167,33 @@
       "category": "イベント",
       "endKind": "推定",
       "url": "https://www.nipponbudokan.or.jp/event/",
-      "checked": "2026-12-30",
+      "checked": "2026-12-31",
+      "cancelled": false
+    },
+    {
+      "id": "auto-86e6548ec8eb7a26e8025554",
+      "date": "2027-01-03",
+      "venue": "東京ドーム",
+      "name": "アメリカンフットボール日本選手権第80回ライスボウル",
+      "start": "15:00",
+      "minutes": 180,
+      "category": "スポーツ",
+      "endKind": "推定",
+      "url": "https://www.tokyo-dome.co.jp/dome/event?date=2027-01",
+      "checked": "2026-12-31",
+      "cancelled": false
+    },
+    {
+      "id": "auto-28f2868f4234a14012f86220",
+      "date": "2027-01-03",
+      "venue": "日本武道館",
+      "name": "香取慎吾×シソンヌ コントライブ「シゴンヌ」",
+      "start": "17:00",
+      "minutes": 150,
+      "category": "イベント",
+      "endKind": "推定",
+      "url": "https://www.nipponbudokan.or.jp/event/",
+      "checked": "2026-12-31",
       "cancelled": false
     }
   ]
