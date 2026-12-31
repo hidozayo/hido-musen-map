@@ -2,7 +2,9 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#17191c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="ヒド無線MAP">
-<title>ヒド無線MAP Ver.3.0.1</title>
+<title>ヒド無線MAP Ver.3.1</title>
+<link rel="apple-touch-icon" sizes="180x180" href="./hido-icon-v31.png">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADw0lEQVR42u3dS4hNYQDA8TtSHgtmioiFR0J5LCRkM1jIo4lIlEeRZpLFrGSloYmSLKxEXhsimZJHsvBYkCTKo9DkUQwiMywGOzu5x3TMPffcc8859/fbTefec+858+87X9+de6bu1535BejLAKcAcSAOxIE4EAfiQByIA3EgDhAH4kAciANxIA7EgTgQB+IAcSAOxEEFDMzBMYzZ8uvvH788v1SVtzFiatPfP3adGGTkwGUFcYA4qI0JaTm+3V4VsnV4Y4eRA8SBOBAH4kAciANxIA5yLIcrpIGPzsvTVMtxGDkQB+JAHCShLiU3xh+1ubemzvunk0ONHLisIA7EAYVCaldIR89ekrMT/fHBNSMHLiuIA3FAH5JbIa21NdBypGT91MiBOBAH4iAJVVshHTxykrP/x8/PnUYOXFYQB+LAhDRu4UuiO48cirzn/S2tIbO55y8eRd7zww/dFTobW9Y0Rz511VowNXIgDsSBOMj4hDSgreNKXLsKTGb3rFqe/hO9fW9byNaDzRuNHLisIA7EgQlpXlRuldPIAeJAHIiDak9IfTGpKsJPe+U+0DdyIA7EgThI34SUmpquGjkQB+JAHCShtNs+WSHNHBNSXFYQB+Ig7UpbIQ3MbgLz08CdnOrHJXRjp563Rd+yH9+4OGe/pDe3r4dsrdwto4wciANxIA7EgTgQB+JAHORenH9D+uJI4NPhrmSOYe6+oqXYnjevcvZL+s9ac/HWGP9HqZEDcSAOxEHWJqRTWnpLmEZh5EAciANxQKGi37Jfv3pJ5OeevlDCMl/gb0g/3GiP/LpDJqxIw2/lx+uLkZ/bMMMKKS4riANxYEIaYVKZTkePHU7mhZq3bjNy4LKCOBAHNaq02z4FhH/LPot6Xj9Ow9uonzCz/w8O/5a92z7hsoI4EAdpV9YK6T93geqsyjGsW7shrl2dOl40IZ23MKE7SN27WXRjp5WL5vX/uWfPdcY1AzVyIA7EgTiogrp3ZybGta/pu4eFbJ01bVrkPT989qxCxz95RvQF4lsnW/v/4AWbD/X/wS+f3I38rp7u/m7kwGUFcSAOsqTW/3VoOVO/QqE18guFT88DWys3HzdyIA7EgTjI14Q0fG1u0/mEXigxXy8vLeXhwzJ3+EYOxIE4EAdJiPMj+7HLDoRsbZjTHtcLdd/fFbL1/dUdaTizgbORxcM3ciAOxIE4SEJyH9mHT6NyL4uHb+RAHIgDcZCEOFdIMXIgDsThFCAOxIE4EAfiQByIA3EgDsQB4kAciANxIA7EQTb8BnHCuF6NxATLAAAAAElFTkSuQmCC">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans',Meiryo,sans-serif;color:#15263b;background:#eef2f5;font-size:16px}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.5;cursor:default}header{background:#15263b;color:white;padding:calc(15px + env(safe-area-inset-top)) 18px 17px}header .inner{max-width:650px;margin:auto;display:flex;justify-content:space-between;align-items:center}h1{font-size:23px;margin:0;letter-spacing:.03em}.ver{font-size:12px;color:#bdcbd8}main{max-width:650px;margin:auto;padding:13px 12px 115px}.panel{background:white;border:1px solid #dce4ea;border-radius:15px;padding:14px;margin:0 0 12px;box-shadow:0 2px 8px #15263b08}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#fff;border:1px solid #dce4ea;border-radius:14px;padding:13px}.stat span{display:block;color:#566879;font-size:13px}.stat strong{font-size:30px;font-variant-numeric:tabular-nums}.stat small{font-size:14px;margin-left:4px}.record{border:0;border-radius:14px;background:#146a48;color:white;width:100%;min-height:76px;font-weight:800;font-size:23px;box-shadow:0 4px 0 #0b4b33}.record small{display:block;font-size:12px;font-weight:500;margin-top:5px}.sub{font-size:12px;color:#5d6b79;line-height:1.6;margin:9px 0 0}.status{font-size:13px;line-height:1.6;margin-top:10px;white-space:pre-wrap}.status.error{color:#b42318}.status.ok{color:#146a48}h2{font-size:16px;margin:0 0 11px}.map-panel{padding:0;overflow:hidden}.map-head{padding:12px 13px;display:flex;align-items:center;justify-content:space-between;gap:8px}.map-head h2{margin:0}#map{height:310px;background:#e2e9ec;z-index:0}.map-note{font-size:11px;padding:8px 12px;color:#566879;line-height:1.5}.btn{border:1px solid #cbd6df;color:#15263b;background:white;border-radius:9px;padding:9px 12px;font-size:13px;font-weight:650;min-height:40px}.btn.danger{color:#b42318}.btn.primary{background:#15263b;color:white;border-color:#15263b}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}label{font-size:12px;color:#566879;display:block}select,input[type=date]{width:100%;border:1px solid #cbd6df;border-radius:8px;padding:8px;background:#fff;color:#15263b;min-height:42px;margin-top:4px}.entry{padding:11px 0;border-top:1px solid #e2e8ed;display:flex;gap:9px;align-items:center}.entry-main{flex:1;min-width:0}.entry strong{font-size:15px}.entry small{display:block;color:#566879;font-size:12px;line-height:1.55}.entry button{flex:none}.empty{padding:18px 0;color:#6b7785;font-size:14px;text-align:center}.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #dce4ea;padding:7px 10px calc(8px + env(safe-area-inset-bottom));z-index:1000}.tab-inner{max-width:650px;margin:auto;display:flex;gap:6px}.tab{flex:1;border:0;background:white;color:#5a6b7a;border-radius:9px;min-height:48px;font-size:12px;font-weight:700}.tab span{display:block;font-size:18px}.tab.active{background:#e8f2ed;color:#146a48}.hidden{display:none!important}.notice{font-size:13px;line-height:1.65;background:#f1f5f8;border-radius:9px;padding:10px;margin:8px 0}.barrow{display:grid;grid-template-columns:68px 1fr 30px;align-items:center;gap:8px;font-size:12px;margin:8px 0}.track{height:12px;background:#e7edf1;border-radius:5px;overflow:hidden}.fill{height:100%;background:#267e61;border-radius:5px}.legend{display:flex;align-items:center;gap:6px;font-size:12px;color:#566879}.dot{width:10px;height:10px;background:#d94d44;border-radius:50%}.dot.manual{background:#e8a329}.test{color:#805300}.leaflet-popup-content{font-size:13px;line-height:1.5}.file{display:none}a{color:#165b93}#mapFallback{padding:20px;line-height:1.6}button:focus-visible{outline:3px solid #4088c8;outline-offset:2px}
@@ -245,8 +247,26 @@ body.dark .report-mode-tabs .btn[aria-pressed="true"]{border-color:#6ad3e8;backg
 #placeReportPaper .report-table td{font-size:12px}
 #placeReportPaper .report-table td small{font-size:10px}
 @media print{#placeReportPaper .report-table td{font-size:9pt}}
+/* Ver.3.1: 乗務中のストレッチと独立メモ */
+.stretch-area{border-top:1px solid #dce4ea;margin-top:14px;padding-top:13px}
+body.dark .stretch-area{border-color:#454a51}
+.stretch-heading{display:flex;gap:8px;justify-content:space-between;align-items:center;font-weight:750}
+.stretch-heading strong{font-size:19px;font-variant-numeric:tabular-nums}
+.stretch-buttons{display:grid;gap:8px;margin-top:10px}
+.stretch-btn{width:100%;min-height:60px;border:2px solid #cd8a39;background:#fff2dc;color:#7a4209;border-radius:12px;padding:10px;font-size:19px;font-weight:850}
+body.dark .stretch-btn{background:#49341e;color:#ffd197;border-color:#c68135}
+.stretch-btn.done,body.dark .stretch-btn.done{background:#147d59;color:white;border-color:#147d59}
+.stretch-btn.outside,body.dark .stretch-btn.outside{background:#66512e;color:#fff2cb;border-color:#ce9c46}
+.stretch-btn small{display:block;font-size:12px;font-weight:600;margin-top:4px}
+.stretch-notice{font-weight:700;color:#946000}
+body.dark .stretch-notice{color:#ffd197}
+.memo-entry{width:100%;margin:8px 0}
+.memo-time{font-size:13px;color:#566879}
+body.dark .memo-time{color:#b8bec5}
+.memo-filter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:10px 0}
+.memo-filter input,.memo-filter select{min-width:0;max-width:100%}
 </style></head>
-<body class="dark"><header><div class="inner"><h1>ヒド無線MAP</h1><div class="header-actions"><span class="ver">Ver.3.0.1 試作版</span><button type="button" id="updateApp" class="update-button" aria-label="最新版を確認・更新"><span class="update-icon" aria-hidden="true">↻</span><span id="updateLabel">更新</span></button></div></div></header>
+<body class="dark"><header><div class="inner"><h1>ヒド無線MAP</h1><div class="header-actions"><span class="ver">Ver.3.1 試作版</span><button type="button" id="updateApp" class="update-button" aria-label="最新版を確認・更新"><span class="update-icon" aria-hidden="true">↻</span><span id="updateLabel">更新</span></button></div></div></header>
 <main>
 <section id="prep">
 <div class="prep-top"><div class="prep-date" id="prepDate"></div><button id="themeToggle" class="btn mode" aria-label="画面の色を切り替え">☀ ライト</button></div>
@@ -288,25 +308,28 @@ body.dark .report-mode-tabs .btn[aria-pressed="true"]{border-color:#6ad3e8;backg
   <button id="handSight" class="trip-action hidden">手上げ発見<small>時刻・地点だけ記録（乗車なし）</small></button>
   <p class="sub" id="sightingCount">0件</p>
   <div id="emptyActions" class="hidden">
-  <button id="quickMemo" class="trip-action">営業メモ<small>音声入力・文字入力</small></button>
+  <button id="quickMemo" class="trip-action">営業メモ<small>音声入力・文字入力</small></button><button id="openMemoRecord" class="btn event-entry">営業メモ一覧・CSV</button>
   <button id="openEventsRecord" class="btn event-entry">イベント情報を見る</button>
   <p class="sub">記録は安全な場所に停車してから。発見地点は操作時のGPSです。</p>
   </div><button id="tripCancel" class="btn danger trip-cancel hidden">迎車キャンセル</button>
   <div id="tripStatus" class="trip-status" role="status" aria-live="polite">安全に停車してから操作してください。</div>
 </div>
 <div class="panel"><div class="row"><div><strong id="recordShiftTitle">乗務外</strong><div class="shift-info" id="recordShiftInfo">出庫はホームから行えます。</div></div><button id="recordShiftEnd" class="btn danger hidden">帰庫</button></div><button id="cancelDeparture" class="btn danger hidden">出庫取り消し（日報を作らない）</button></div><div class="stats"><div class="stat"><span id="countLabel">本日（暦日）のGO無線</span><strong id="todayCount">0</strong><small>回</small></div><div class="stat"><span>累計のGO地点記録</span><strong id="totalCount">0</strong><small>回</small></div></div>
-<div id="breakPanel" class="panel break-panel hidden"><div class="break-heading"><h2>休憩管理</h2><span id="breakState" class="break-state">休憩外</span></div><div class="break-grid"><div class="break-stat"><span>休憩累計</span><strong id="breakTotal">00:00:00</strong></div><div class="break-stat"><span>今回の休憩</span><strong id="breakCurrent">00:00:00</strong></div></div><div class="break-progress" aria-hidden="true"><i id="breakProgress"></i></div><div class="break-target"><span>目標 2時間30分</span><strong id="breakRemaining">残り 02:30:00</strong></div><button id="breakToggle" class="break-action">休憩開始</button><p id="breakInfo" class="sub">安全に停車してから操作してください。</p><details><summary class="sub">今回の休憩履歴</summary><div id="breakLog" class="break-log"></div></details></div>
+<div id="breakPanel" class="panel break-panel hidden"><div class="break-heading"><h2>休憩管理</h2><span id="breakState" class="break-state">休憩外</span></div><div class="break-grid"><div class="break-stat"><span>休憩累計</span><strong id="breakTotal">00:00:00</strong></div><div class="break-stat"><span>今回の休憩</span><strong id="breakCurrent">00:00:00</strong></div></div><div class="break-progress" aria-hidden="true"><i id="breakProgress"></i></div><div class="break-target"><span>目標 2時間30分</span><strong id="breakRemaining">残り 02:30:00</strong></div><button id="breakToggle" class="break-action">休憩開始</button>
+<div class="stretch-area"><div class="stretch-heading"><span>車外ストレッチ（01:00〜05:00）</span><strong id="stretchCount">0 / 2 回</strong></div>
+<div class="stretch-buttons"><button type="button" id="stretch1" class="stretch-btn">車外ストレッチ 1回目</button><button type="button" id="stretch2" class="stretch-btn">車外ストレッチ 2回目</button></div><p id="stretchNotice" class="sub stretch-notice" aria-live="polite"></p><p class="sub">安全な場所に停車し、車外ストレッチを実施してから押してください。記録済みのボタンは再度押すと取り消せます。</p></div><p id="breakInfo" class="sub">安全に停車してから操作してください。</p><details><summary class="sub">今回の休憩履歴</summary><div id="breakLog" class="break-log"></div></details></div>
 <div class="panel" style="margin-top:12px"><button id="record" class="record">📍 GO無線が鳴った！<small>現在地・日付・時刻を記録</small></button><p class="sub">安全な場所に停車してから操作してください。走行中は操作しないでください。</p><div id="status" class="status" role="status" aria-live="polite">位置情報はボタン操作後に取得します。記録完了を確認してください。</div></div>
 <div class="panel map-panel"><div class="map-head"><h2 id="mapHeading">営業地点マップ</h2><button id="locate" class="btn">現在地</button></div><label style="padding:0 12px 8px;display:block">表示する地点<select id="pointMode" aria-label="地図の記録種別"><option value="all">全記録</option><option value="go">GOのみ</option><option value="sighting">手上げ発見のみ</option><option value="memo">営業メモのみ</option></select></label><div id="map" aria-label="営業地点の地図"></div><div id="mapFallback" class="hidden">地図を読み込めません。インターネット接続を確認してください。GPS記録・一覧・CSV保存は地図と独立しています。</div><div class="map-note"><div class="legend"><i class="dot"></i> GPS記録　<i class="dot manual"></i> GO手動（推定）　<i class="dot sighting-dot"></i> 手上げ発見　<i class="dot memo-dot"></i> 営業メモ</div>地図の初期位置：秋葉原。ピンを押すと日時・精度を確認できます。</div></div>
 <div class="panel"><div class="row"><button id="manual" class="btn">地図から手動記録</button><button id="showAll" class="btn">全記録を表示</button></div><p class="sub">手動記録は、無線が鳴った位置を後から地図で指定するための機能です。</p></div>
 </section>
-<section id="history" class="hidden"><div class="panel"><h2>営業履歴（運賃・乗降地点）</h2><div id="tripHistory"></div></div><div class="panel"><h2>手上げ発見・営業メモ</h2><p id="observationTotal" class="sub"></p><label>記録種別<select id="observationFilter"><option value="all">すべて</option><option value="sighting">手上げ発見</option><option value="memo">営業メモ</option></select></label><button id="observationCSV" class="btn event-entry">発見・メモCSV保存</button><div id="observationHistory"></div></div><div class="panel"><h2>GO地点記録一覧</h2><div class="filters"><label>曜日<select id="weekday"><option value="all">すべて</option><option value="1">月曜日</option><option value="2">火曜日</option><option value="3">水曜日</option><option value="4">木曜日</option><option value="5">金曜日</option><option value="6">土曜日</option><option value="0">日曜日</option></select></label><label>時間帯<select id="hour"><option value="all">すべて</option></select></label><label>日付（指定なし可）<input id="date" type="date"></label><label>記録方法<select id="source"><option value="all">すべて</option><option value="gps">GPSのみ</option><option value="manual">手動のみ</option></select></label></div><div class="row"><button id="resetFilters" class="btn">絞り込み解除</button><button id="filterMap" class="btn primary">地図に反映</button></div><p class="sub" id="resultCount"></p><div id="entries"></div></div></section>
+<section id="history" class="hidden"><div class="panel"><button type="button" id="openMemoHistory" class="btn primary memo-entry">営業メモ一覧・CSV</button></div><div class="panel"><h2>営業履歴（運賃・乗降地点）</h2><div id="tripHistory"></div></div><div class="panel"><h2>手上げ発見</h2><p id="observationTotal" class="sub"></p><button id="observationCSV" class="btn event-entry">手上げ発見CSV保存</button><div id="observationHistory"></div></div><div class="panel"><h2>GO地点記録一覧</h2><div class="filters"><label>曜日<select id="weekday"><option value="all">すべて</option><option value="1">月曜日</option><option value="2">火曜日</option><option value="3">水曜日</option><option value="4">木曜日</option><option value="5">金曜日</option><option value="6">土曜日</option><option value="0">日曜日</option></select></label><label>時間帯<select id="hour"><option value="all">すべて</option></select></label><label>日付（指定なし可）<input id="date" type="date"></label><label>記録方法<select id="source"><option value="all">すべて</option><option value="gps">GPSのみ</option><option value="manual">手動のみ</option></select></label></div><div class="row"><button id="resetFilters" class="btn">絞り込み解除</button><button id="filterMap" class="btn primary">地図に反映</button></div><p class="sub" id="resultCount"></p><div id="entries"></div></div></section>
+<section id="memoPage" class="hidden"><div class="panel"><button id="memoBack" type="button" class="btn">← 戻る</button><h2 style="margin-top:14px">営業メモ一覧</h2><div class="memo-filter"><label>営業日（出庫日）<input id="memoDate" type="date"></label><label>営業曜日<select id="memoWeekday"><option value="all">すべて</option><option value="月">月曜日</option><option value="火">火曜日</option><option value="水">水曜日</option><option value="木">木曜日</option><option value="金">金曜日</option><option value="土">土曜日</option><option value="日">日曜日</option></select></label></div><div class="row"><button id="memoReset" type="button" class="btn">全期間</button><button id="memoCSV" type="button" class="btn primary">営業メモCSV保存</button></div><p id="memoCount" class="sub"></p><div id="memoHistory"></div><p class="sub">日付は実際の記録日、曜日は出庫日の曜日です。CSVは表示中のメモのみ出力します。</p></div></section>
 <section id="analysis" class="hidden"><div class="panel"><h2 id="salesTitle">乗務別営収</h2><label for="salesShift">乗務を選択<select id="salesShift"></select></label><div class="revenue-value" id="salesTotal">—</div><p class="sub" id="salesInfo"></p><div class="revenue-breakdown">
 <div><span>運賃（内訳）</span><strong id="salesBase">—</strong></div>
 <div><span>迎車料金</span><strong id="salesPickupFee">—</strong></div>
 <div><span>高速道路代</span><strong id="salesToll">—</strong></div>
 <div><span>支払合計</span><strong id="salesPaid">—</strong></div>
-</div><p class="sub fare-missing hidden" id="salesLegacy"></p><table class="sales-table"><thead><tr><th scope="col">営業方法</th><th scope="col">乗車</th><th scope="col">営収</th><th scope="col">高速代</th></tr></thead><tbody id="salesRows"></tbody></table><p class="sub">営収＝運賃＋迎車料金。高速道路代は営収に含めません。平均は入力済み乗車で計算します。</p><button id="openSelectedReport" class="btn primary" style="margin-top:10px;width:100%">選択した乗務の日報</button></div><div class="panel"><h2>時間帯別 GO無線記録数</h2><div id="hoursChart"></div><p class="sub">全記録を集計しています。空車でいた時間は計測していないため、無線の鳴りやすさ（発生率）ではありません。</p></div><div class="panel"><h2>時間帯別 手上げ発見件数</h2><div id="sightingHours"></div><p class="sub">発見だけの記録を全乗務から集計。乗車回数・営収には含めません。</p></div><div class="panel"><h2>曜日別 GO無線記録数</h2><div id="daysChart"></div></div><div class="panel"><h2>データ管理</h2><div class="row"><button class="btn primary" id="csv">GO地点CSV</button><button class="btn" id="backup">バックアップ</button></div><div class="row" style="margin-top:8px"><button class="btn" id="restore">バックアップ読込</button><input type="file" class="file" id="file" accept=".json,application/json"><button class="btn danger" id="clear">GO地点記録を削除</button></div><button class="btn" id="fareCsv" style="width:100%;margin-top:8px">運賃・営業履歴CSV</button><p class="sub">バックアップには無線記録・乗務・休憩・営業履歴・運賃・迎車料金・高速道路代・手上げ発見・営業メモを含みます（画面設定・イベント台帳は含みません）。データはこのブラウザに保存されます。端末変更・ブラウザデータ消去などで消える可能性があるため、定期的にバックアップしてください。地図の表示には外部地図サービスを使用します。</p></div><div class="panel"><h2>試作版について</h2><div class="notice">GOとは直接連携していません。記録ボタンを押した時の位置を保存します。GPS取得には位置情報の許可とHTTPSのWebページが必要です。お客様の氏名などは記録しません。乗降地点は慎重に取り扱い、勤務先のルールに従ってください。</div></div></section>
+</div><p class="sub fare-missing hidden" id="salesLegacy"></p><table class="sales-table"><thead><tr><th scope="col">営業方法</th><th scope="col">乗車</th><th scope="col">営収</th><th scope="col">高速代</th></tr></thead><tbody id="salesRows"></tbody></table><p class="sub">営収＝運賃＋迎車料金。高速道路代は営収に含めません。平均は入力済み乗車で計算します。</p><button id="openSelectedReport" class="btn primary" style="margin-top:10px;width:100%">選択した乗務の日報</button></div><div class="panel"><h2>時間帯別 GO無線記録数</h2><div id="hoursChart"></div><p class="sub">全記録を集計しています。空車でいた時間は計測していないため、無線の鳴りやすさ（発生率）ではありません。</p></div><div class="panel"><h2>時間帯別 手上げ発見件数</h2><div id="sightingHours"></div><p class="sub">発見だけの記録を全乗務から集計。乗車回数・営収には含めません。</p></div><div class="panel"><h2>曜日別 GO無線記録数</h2><div id="daysChart"></div></div><div class="panel"><h2>データ管理</h2><div class="row"><button class="btn primary" id="csv">GO地点CSV</button><button class="btn" id="backup">バックアップ</button></div><div class="row" style="margin-top:8px"><button class="btn" id="restore">バックアップ読込</button><input type="file" class="file" id="file" accept=".json,application/json"><button class="btn danger" id="clear">GO地点記録を削除</button></div><button class="btn" id="fareCsv" style="width:100%;margin-top:8px">運賃・営業履歴CSV</button><p class="sub">バックアップには無線記録・乗務・休憩・車外ストレッチ・営業履歴・運賃・迎車料金・高速道路代・手上げ発見・営業メモを含みます（画面設定・イベント台帳は含みません）。データはこのブラウザに保存されます。端末変更・ブラウザデータ消去などで消える可能性があるため、定期的にバックアップしてください。地図の表示には外部地図サービスを使用します。</p></div><div class="panel"><h2>試作版について</h2><div class="notice">GOとは直接連携していません。記録ボタンを押した時の位置を保存します。GPS取得には位置情報の許可とHTTPSのWebページが必要です。お客様の氏名などは記録しません。乗降地点は慎重に取り扱い、勤務先のルールに従ってください。</div></div></section>
 <section id="report" class="hidden">
  <div class="no-print">
   <button id="reportBack" class="btn">← 戻る</button>
@@ -316,7 +339,7 @@ body.dark .report-mode-tabs .btn[aria-pressed="true"]{border-color:#6ad3e8;backg
   <button type="button" id="reportModeHand" class="btn" aria-pressed="false">手上げ日報</button>
   <button type="button" id="reportModeGo" class="btn" aria-pressed="false">GO受注地点日報</button>
   </div>
-  <div class="report-tools" id="reportTools"><button id="reportMetaButton" class="btn">補足を入力</button><button id="reportCSV" class="btn">CSV保存</button><button id="reportPrint" class="btn primary">印刷・PDF</button></div><button id="deleteReport" class="btn danger">この乗務日報を削除</button>
+  <div class="report-tools" id="reportTools"><button id="reportMetaButton" class="btn">補足を入力</button><button id="reportCSV" class="btn">CSV保存</button><button id="reportPrint" class="btn primary">印刷・PDF</button></div><button id="openMemoReport" class="btn primary memo-entry">この営業日の営業メモ・CSV</button><button id="deleteReport" class="btn danger">この乗務日報を削除</button>
  </div>
  <div class="address-box no-print">
   <div class="address-top"><div><strong>住所の照合（番地候補）</strong><p id="addressStatus" class="sub" aria-live="polite"></p></div><button id="addressToggle" class="btn primary" type="button" aria-pressed="false">町丁目補完をON</button></div>
@@ -335,10 +358,11 @@ body.dark .report-mode-tabs .btn[aria-pressed="true"]{border-color:#6ad3e8;backg
   <div id="reportTripTotal" class="report-total-line"></div>
   <h3>休憩記録</h3><table class="report-table"><colgroup><col style="width:44%"><col style="width:17%"><col style="width:39%"></colgroup><thead><tr><th>開始〜終了</th><th>時間</th><th>場所</th></tr></thead><tbody id="reportBreaks"></tbody></table>
   <div id="reportBreakTotal" class="report-total-line"></div>
+  <h3>車外ストレッチ</h3><div id="reportStretch" class="report-note"></div>
   <div class="report-toggle"><h3>時間帯別の営収</h3><select id="reportHours" class="no-print" aria-label="集計時間帯"><option value="3">3時間ごと</option><option value="1">1時間ごと</option></select></div>
   <table class="report-table"><colgroup><col style="width:29%"><col style="width:21%"><col style="width:12%"><col style="width:18%"><col style="width:20%"></colgroup><thead><tr><th>時間帯</th><th>営収</th><th>乗車</th><th>休憩除く時間</th><th>時間当たり営収</th></tr></thead><tbody id="reportBands"></tbody></table>
   <p class="report-note">乗車時刻の時間帯に営収を集計。時間当たり営収はその時間帯の記録済み営収を休憩を除いた時間で割ります（1時間未満は—）。休憩を除く時間は実際の運転時間とは異なります。</p>
-  <h3>手上げ発見・営業メモ</h3><div id="reportObservations"></div><h3>備考</h3><p id="reportMemo" class="report-note"></p>
+  <h3>手上げ発見</h3><div id="reportObservations"></div><h3>備考</h3><p id="reportMemo" class="report-note"></p>
   <div class="report-endnote">ヒド無線MAP・個人用の記録。会社指定の日報や点呼・計測記録の代替ではありません。お客様の個人情報は記入せず、会社の取り扱いルールに従ってください。</div>
  </article>
  <article class="report-paper hidden" id="placeReportPaper">
@@ -442,7 +466,7 @@ function resetFilterValues(){for(const id of ['weekday','hour','source'])$(id).v
 function filtered(){return records.filter(r=>{const d=new Date(r.time);return ($('weekday').value==='all'||d.getDay()===Number($('weekday').value))&&($('hour').value==='all'||d.getHours()===Number($('hour').value))&&(!$('date').value||localDay(d)===$('date').value)&&($('source').value==='all'||r.source===$('source').value)}).sort((a,b)=>Date.parse(b.time)-Date.parse(a.time));}
 function markers(list){if(!layer)return;layer.clearLayers();const mode=$('pointMode').value||'all';if(mode==='all'||mode==='go'||filterActive)list.forEach(r=>{const p=document.createElement('div');p.textContent=fmt(r.time)+'｜'+(r.source==='gps'?'GPS 約'+Math.round(r.accuracy)+'m':'手動（推定）');L.circleMarker([r.lat,r.lng],{radius:8,color:'#fff',weight:2,fillColor:r.source==='gps'?'#d94d44':'#e8a329',fillOpacity:.9}).bindPopup(p).addTo(layer);});addObservationMarkers();}
 function fit(list){if(!map||!list.length)return;map.fitBounds(L.latLngBounds(list.map(r=>[r.lat,r.lng])),{padding:[30,30],maxZoom:16});}
-function showTab(tab){for(const id of ['prep','home','history','analysis','report','eventPage'])$(id).classList.toggle('hidden',id!==tab);document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',(b.dataset.tab===tab)||(tab==='report'&&b.dataset.tab==='analysis')));if(tab!=='report')stopAddressLookup();if(tab==='home'&&map)setTimeout(()=>{map.invalidateSize();if(!map._hidoShown){map._hidoShown=true;fit(pointsForMap());}},0);window.scrollTo(0,0);}
+function showTab(tab){for(const id of ['prep','home','history','analysis','report','eventPage','memoPage'])$(id).classList.toggle('hidden',id!==tab);document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',(b.dataset.tab===tab)||(tab==='report'&&b.dataset.tab==='analysis')||(tab==='memoPage'&&b.dataset.tab==='history')));if(tab!=='report')stopAddressLookup();if(tab==='home'&&map)setTimeout(()=>{map.invalidateSize();if(!map._hidoShown){map._hidoShown=true;fit(pointsForMap());}},0);window.scrollTo(0,0);}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{if(tripBusy)return;stopManual();clearTripMarker();showTab(b.dataset.tab);render();if(b.dataset.tab==='eventPage')refreshEventFeed();});
 for(let h=0;h<24;h++){const o=document.createElement('option');o.value=h;o.textContent=pad(h)+':00〜'+pad(h)+':59';$('hour').append(o);}
 function renderEntries(){const list=filtered();$('resultCount').textContent=`${list.length} 件 / 全 ${records.length} 件`;$('entries').replaceChildren();if(!list.length){const p=document.createElement('div');p.className='empty';p.textContent='記録はありません。';$('entries').append(p);return;}list.forEach(r=>{const item=document.createElement('div');item.className='entry';const info=document.createElement('div');info.className='entry-main';const title=document.createElement('strong');title.textContent=fmt(r.time);const details=document.createElement('small');details.textContent=(r.source==='gps'?'GPS記録・精度 約'+Math.round(r.accuracy)+'m':'手動記録（推定）')+'｜'+r.lat.toFixed(5)+', '+r.lng.toFixed(5);info.append(title,details);const go=document.createElement('button');go.className='btn';go.textContent='地図';go.disabled=!map;go.onclick=()=>{clearTripMarker();filterActive=false;render();showTab('home');setTimeout(()=>{map.invalidateSize();map.setView([r.lat,r.lng],17);},0);};const del=document.createElement('button');del.className='btn danger';del.textContent='削除';del.onclick=()=>{if(tripBusy||busy)return;if(confirm(fmt(r.time)+' の記録を削除しますか？')&&persist(records.filter(x=>x.id!==r.id)))render();};item.append(info,go,del);$('entries').append(item);});}
@@ -463,7 +487,7 @@ function validEvent(e){return e && Number.isFinite(Date.parse(e.time)) && (e.pos
 function validFare(v){return Number.isSafeInteger(v)&&v>=0&&v<=9999999;}
 function hasFeeBreakdown(t){return !!t&&validFare(t.fare)&&validFare(t.pickupFee)&&t.pickupFee<=t.fare&&validFare(t.toll);}
 function validTrip(t){return t&&(t.fare==null||validFare(t.fare))&&((t.pickupFee==null&&t.toll==null)||hasFeeBreakdown(t))&&typeof t.id==='string'&&['GO','流し','乗り場','つけ待ち','自社'].includes(t.method)&&['received','pickup','dropoff','cancelled'].every(k=>t[k]==null||validEvent(t[k]))&&(t.received||t.pickup);}
-function validShift(s){return s&&typeof s.id==='string'&&Number.isFinite(Date.parse(s.start))&&(s.end==null||Number.isFinite(Date.parse(s.end)))&&(s.breakStart==null||Number.isFinite(Date.parse(s.breakStart)))&&(s.breaks===undefined||(Array.isArray(s.breaks)&&s.breaks.every(x=>x&&Number.isFinite(Date.parse(x.start))&&Number.isFinite(Date.parse(x.end)))))&&(s.trips===undefined||(Array.isArray(s.trips)&&s.trips.every(validTrip)))&&(s.currentTrip==null||validTrip(s.currentTrip))&&(s.observations===undefined||(Array.isArray(s.observations)&&s.observations.every(validObservation)));}
+function validShift(s){return s&&typeof s.id==='string'&&Number.isFinite(Date.parse(s.start))&&(s.end==null||Number.isFinite(Date.parse(s.end)))&&(s.breakStart==null||Number.isFinite(Date.parse(s.breakStart)))&&(s.breaks===undefined||(Array.isArray(s.breaks)&&s.breaks.every(x=>x&&Number.isFinite(Date.parse(x.start))&&Number.isFinite(Date.parse(x.end)))))&&(s.trips===undefined||(Array.isArray(s.trips)&&s.trips.every(validTrip)))&&(s.currentTrip==null||validTrip(s.currentTrip))&&(s.observations===undefined||(Array.isArray(s.observations)&&s.observations.every(validObservation)))&&validStretchRecords(s.stretchRecords);}
 function validAll(d){return d&&Array.isArray(d.records)&&d.records.every(valid)&&Array.isArray(d.history)&&d.history.every(validShift)&&(d.active===null||validShift(d.active));}
 try{const raw=localStorage.getItem(DATA_KEY);if(raw){const d=JSON.parse(raw);if(!validAll(d))throw Error('data');records=d.records;activeShift=d.active;shiftHistory=d.history;}}catch(e){storageOK=false;shiftStorageOK=false;msg('保存データを読み込めません。上書きは停止しています。','error');alert('保存データを読み込めません。記録を保護するため新規保存を停止しました。');}
 let lastDataRaw=null;try{lastDataRaw=localStorage.getItem(DATA_KEY);}catch(e){storageOK=false;shiftStorageOK=false;}
@@ -480,11 +504,11 @@ function restStart(shift){return Number.isFinite(Date.parse(shift?.breakStart))?
 function restDuration(start,end){return Math.floor((Math.max(0,Date.parse(end)-Date.parse(start))||0)/1000)*1000;}
 function restTotal(shift,now=Date.now()){return restIntervals(shift).reduce((sum,b)=>sum+restDuration(b.start,b.end),0)+(restStart(shift)===null?0:Math.floor(Math.max(0,now-restStart(shift))/1000)*1000);}
 function durationText(ms){const sec=Math.floor(Math.max(0,ms)/1000);return pad(Math.floor(sec/3600))+':'+pad(Math.floor(sec/60)%60)+':'+pad(sec%60);}
-function updateBreakUI(){const a=activeShift;const start=restStart(a);const now=Date.now();const total=restTotal(a,now);$('breakPanel').classList.toggle('hidden',!a);$('breakTotal').textContent=durationText(total);$('breakCurrent').textContent=durationText(start===null?0:now-start);$('breakState').textContent=start===null?'休憩外':'● 休憩中';$('breakState').classList.toggle('on',start!==null);$('breakToggle').textContent=start===null?'休憩開始':'休憩終了';$('breakToggle').classList.toggle('on',start!==null);$('breakToggle').disabled=!a||!storageOK||!shiftStorageOK||tripBusy||!!a?.currentTrip;$('breakProgress').style.width=Math.min(100,100*total/BREAK_TARGET)+'%';$('breakRemaining').textContent=total>=BREAK_TARGET?'目標達成':'残り '+durationText(BREAK_TARGET-total);$('breakInfo').textContent=start===null?'安全に停車してから操作してください。':'開始 '+hhmm(start)+' ／ アプリを閉じても時刻から計算します。';$('breakLog').textContent=restIntervals(a).map((b,i)=>`${i+1}回目 ${fmt(b.start)} 〜 ${fmt(b.end)}（${durationText(restDuration(b.start,b.end))}）`).concat(start===null?[]:[`休憩中：${fmt(start)} 〜`]).join('\n')||'まだ休憩記録はありません。';}
+function updateBreakUI(){const a=activeShift;const start=restStart(a);const now=Date.now();const total=restTotal(a,now);$('breakPanel').classList.toggle('hidden',!a);$('breakTotal').textContent=durationText(total);$('breakCurrent').textContent=durationText(start===null?0:now-start);$('breakState').textContent=start===null?'休憩外':'● 休憩中';$('breakState').classList.toggle('on',start!==null);$('breakToggle').textContent=start===null?'休憩開始':'休憩終了';$('breakToggle').classList.toggle('on',start!==null);$('breakToggle').disabled=!a||!storageOK||!shiftStorageOK||tripBusy||!!a?.currentTrip;$('breakProgress').style.width=Math.min(100,100*total/BREAK_TARGET)+'%';$('breakRemaining').textContent=total>=BREAK_TARGET?'目標達成':'残り '+durationText(BREAK_TARGET-total);$('breakInfo').textContent=start===null?'安全に停車してから操作してください。':'開始 '+hhmm(start)+' ／ アプリを閉じても時刻から計算します。';$('breakLog').textContent=restIntervals(a).map((b,i)=>`${i+1}回目 ${fmt(b.start)} 〜 ${fmt(b.end)}（${durationText(restDuration(b.start,b.end))}）`).concat(start===null?[]:[`休憩中：${fmt(start)} 〜`]).join('\n')||'まだ休憩記録はありません。';updateStretchUI(now);}
 $('breakToggle').onclick=()=>{if(!activeShift||!storageOK||!shiftStorageOK||tripBusy||busy||activeShift.currentTrip)return;const now=new Date().toISOString();const a=activeShift;const start=restStart(a);const next=start===null?{...a,breakStart:now}:{...a,breakStart:null,breaks:[...restIntervals(a),{start:a.breakStart,end:now}]};if(saveShift(next,shiftHistory)){updateShiftUI();}};
 function updateShiftUI(){const now=new Date();$('prepDate').textContent=`${now.getMonth()+1}/${now.getDate()}（${weekdays[now.getDay()]}）`;$('shiftState').textContent=activeShift?'乗務中':'回送';$('shiftLabel').textContent=activeShift?'ON SHIFT':'NEXT SHIFT';$('shiftClock').textContent=activeShift?hhmm(activeShift.start):(prefs.planned||'--:--');$('shiftDetail').textContent=activeShift?'出庫時刻・日付 '+localDay(new Date(activeShift.start)):'出庫予定時刻';$('prepMessage').textContent=activeShift?'乗務中です。安全に停車してから無線記録を行ってください。':'出庫前に今日の営業方針を決めましょう。出庫を押すと、1乗務の記録が始まります。';$('shiftStart').classList.toggle('hidden',!!activeShift);$('shiftStart').disabled=!shiftStorageOK||!storageOK;$('shiftTools').classList.toggle('hidden',!activeShift);$('recordShiftEnd').classList.toggle('hidden',!activeShift);$('recordShiftTitle').textContent=activeShift?'乗務中':'乗務外';$('recordShiftInfo').textContent=activeShift?'出庫：'+fmt(activeShift.start):'出庫はホームから行えます。乗務外でも無線記録は可能です。';$('countLabel').textContent=activeShift?'今回のGO地点記録':'本日のGO地点記録';const last=shiftHistory[0];$('lastShift').textContent=last?'出庫：'+fmt(last.start)+'\n帰庫：'+fmt(last.end)+'\nGO地点記録：'+records.filter(r=>Date.parse(r.time)>=Date.parse(last.start)&&Date.parse(r.time)<=Date.parse(last.end)).length+'回'+(Array.isArray(last.breaks)?'\n休憩累計：'+durationText(restTotal(last)):'\n休憩累計：未記録'):'まだ乗務記録はありません。';if(last){const z=fareStats(last);$('lastShift').textContent+='\n営収（入力済み）：'+yen(z.total)+' ／ '+z.count+'回'+(z.missing?'（運賃未入力 '+z.missing+'件）':'')+'\n迎車料金（内訳）：'+yen(z.pickup)+'\n高速道路代（入力済み）：'+yen(z.toll)+'\n支払合計（記録済み）：'+yen(z.paid)+(z.legacy?'\n旧記録（料金内訳なし）：'+z.legacy+'件':'');}$('openLastReport').classList.toggle('hidden',!closedShifts().length);updateBreakUI();updateTripUI();}
-$('shiftStart').onclick=()=>{if(activeShift||!shiftStorageOK)return;for(const id of fields)prefs[id]=$(id).value;if(!savePrefs())return;const shift={id:makeId(),start:new Date().toISOString(),breaks:[],breakStart:null,trips:[],currentTrip:null,observations:[],method:'GO',settings:Object.fromEntries(fields.map(id=>[id,prefs[id]]))};if(saveShift(shift,shiftHistory)){tripMessage('出庫しました。安全に停車してから記録してください。');updateShiftUI();render();showTab('home');}};
-function endShift(){if(!activeShift||busy||tripBusy)return;if(activeShift.currentTrip){alert('迎車または賃走中です。先に降車または迎車キャンセルを記録してください。');return;}const a=activeShift;const resting=restStart(a)!==null;const missing=fareStats(a).missing;const question=resting?'休憩中です。休憩も終了して帰庫しますか？':'今回の乗務を終了（帰庫）しますか？';if(!confirm(question+(missing?'\n運賃未入力 '+missing+'件があります。帰庫後も記録一覧から入力できます。':'')))return;const end=new Date().toISOString();const done={...a,end,breakStart:null,breaks:resting?[...restIntervals(a),{start:a.breakStart,end}]:restIntervals(a)};if(saveShift(null,[done,...shiftHistory])){updateShiftUI();render();showReport(done.id,'prep');}}
+$('shiftStart').onclick=()=>{if(activeShift||!shiftStorageOK)return;for(const id of fields)prefs[id]=$(id).value;if(!savePrefs())return;const shift={id:makeId(),start:new Date().toISOString(),breaks:[],breakStart:null,trips:[],currentTrip:null,observations:[],stretchRecords:[null,null],method:'GO',settings:Object.fromEntries(fields.map(id=>[id,prefs[id]]))};if(saveShift(shift,shiftHistory)){tripMessage('出庫しました。安全に停車してから記録してください。');updateShiftUI();render();showTab('home');}};
+function endShift(){if(!activeShift||busy||tripBusy)return;if(activeShift.currentTrip){alert('迎車または賃走中です。先に降車または迎車キャンセルを記録してください。');return;}const a=activeShift;const resting=restStart(a)!==null;const missing=fareStats(a).missing;const question=resting?'休憩中です。休憩も終了して帰庫しますか？':'今回の乗務を終了（帰庫）しますか？';if(!confirm(question+stretchReturnWarning(a)+(missing?'\n運賃未入力 '+missing+'件があります。帰庫後も記録一覧から入力できます。':'')))return;const end=new Date().toISOString();const done={...a,end,breakStart:null,breaks:resting?[...restIntervals(a),{start:a.breakStart,end}]:restIntervals(a)};if(saveShift(null,[done,...shiftHistory])){updateShiftUI();render();showReport(done.id,'prep');}}
 $('shiftEnd').onclick=endShift;$('recordShiftEnd').onclick=endShift;$('resumeRecord').onclick=()=>{showTab('home');render();};
 document.querySelectorAll('[data-note]').forEach(b=>b.onclick=()=>{const k=b.dataset.note;const v=prompt(k+'の営業メモ（手入力）',prefs.notes[k]||'');if(v===null)return;prefs.notes[k]=v;savePrefs();b.textContent=b.textContent.replace(/ ●$/,'')+(v?' ●':'');});document.querySelectorAll('[data-note]').forEach(b=>{if(prefs.notes[b.dataset.note])b.textContent+=' ●';});
 let tripBusy=false,tripMarker=null;
@@ -500,7 +524,7 @@ $('tripAction').onclick=()=>performTripAction();
 $('tripCancel').onclick=()=>{if(!activeShift||phase()!=='pickup'||busy||tripBusy)return;if(!confirm('迎車をキャンセルしますか？ GO受注地点と時刻は履歴に残します。'))return;const a=activeShift;const t={...a.currentTrip,cancelled:{time:new Date().toISOString(),pos:null}};if(saveShift({...a,currentTrip:null,trips:[...tripsOf(a),t]},shiftHistory)){tripMessage('迎車をキャンセルしました。');updateShiftUI();render();}};
 function clearTripMarker(){if(map&&tripMarker)map.removeLayer(tripMarker);tripMarker=null;$('mapHeading').textContent='営業地点マップ';}
 function showTripPoint(e,label){if(!map||!e.pos)return;clearTripMarker();showTab('home');setTimeout(()=>{map.invalidateSize();tripMarker=L.circleMarker([e.pos.lat,e.pos.lng],{radius:11,color:'#fff',weight:3,fillColor:label==='乗車'?'#158266':label==='降車'?'#c45c28':label==='手上げ発見'?'#f09d47':label==='営業メモ'?'#a388dc':'#148cb5',fillOpacity:1}).addTo(map);const pop=document.createElement('div');pop.textContent=label+' '+fmt(e.time);tripMarker.bindPopup(pop).openPopup();$('mapHeading').textContent=label+'地点（営業履歴）';map.setView([e.pos.lat,e.pos.lng],17);$('mapHeading').scrollIntoView({block:'start'});},30);}
-// Ver.3.0.1: 誤操作で作られた営業記録を1件ずつ削除する。
+// Ver.3.1: 誤操作で作られた営業記録を1件ずつ削除する。
 function deleteTripRecord(shiftId,tripId){
  if(busy||tripBusy||!storageOK||!shiftStorageOK)return;
  const a=allShifts().find(s=>s.id===shiftId);
@@ -559,7 +583,7 @@ $('fareForm').onsubmit=e=>{e.preventDefault();const v=feeValues();if(!v){fareErr
 $('fareLater').onclick=closeFare;$('fareDialog').addEventListener('close',()=>{if(!$('fareDialog').open)fareTarget=null;});$('fareRemove').onclick=()=>{if(confirm('この乗車の運賃・迎車料金・高速道路代を未入力に戻しますか？'))saveFare(null);};
 $('pendingFare').onclick=()=>{const a=activeShift;const t=tripsOf(a).slice().reverse().find(t=>t.dropoff&&!t.cancelled&&!validFare(t.fare));if(t)openFare(a.id,t.id);};
 $('fareCsv').onclick=()=>{if(!storageOK||!shiftStorageOK)return;const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const rows=allShifts().flatMap(a=>tripsOf(a).filter(t=>t.dropoff&&!t.cancelled).map(t=>[...csvFields(a.start,a.start),t.method,...csvFields(t.received?.time,a.start),...csvFields(t.pickup?.time,a.start),...csvFields(t.dropoff.time,a.start),hasFeeBreakdown(t)?t.fare-t.pickupFee:'',hasFeeBreakdown(t)?t.pickupFee:'',t.fare??'',hasFeeBreakdown(t)?t.toll:'',hasFeeBreakdown(t)?t.fare+t.toll:'',hasFeeBreakdown(t)?'入力済み':validFare(t.fare)?'旧記録・内訳不明':'未入力']));download('hido_fares_'+localDay(new Date())+'.csv','\ufeff'+[['乗務出庫日','乗務出庫曜日','乗務出庫時刻','営業方法','GO受注日','GO受注曜日','GO受注時刻','乗車日','乗車曜日','乗車時刻','降車日','降車曜日','降車時刻','運賃（迎車除く・税込円）','迎車料金（円）','営収（税込円）','高速道路代（円）','支払総額（円）','入力状態'],...rows].map(r=>r.map(q).join(',')).join('\r\n'),'text/csv;charset=utf-8');};
-const APP_VERSION='3.0.1';
+const APP_VERSION='3.1';
 let updateChecking=false;
 function compareVersions(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return Math.sign(d);}return 0;}
 function updatingBlocked(){return busy||tripBusy||manualMode||$('fareDialog').open||$('reportMetaDialog').open||$('reportTripDialog').open||$('quickMemoDialog').open||$('eventDialog').open||$('eventImportDialog').open;}
@@ -873,7 +897,7 @@ function renderReport(){
  if(!list.length){const r=node('tr');const c=reportCell(r,Array.isArray(a.breaks)?'休憩記録なし':'休憩データなし');c.colSpan=3;breaks.append(r);}
  list.forEach((b,i)=>{const tr=node('tr');reportCell(tr,reportClock(b.start,m.start)+'〜'+reportClock(b.end,m.start));reportCell(tr,reportDurationShort(restDuration(b.start,b.end)),'report-center');const place=reportCell(tr,displayText(b.place));const edit=node('button','入力・修正','report-mini no-print');edit.type='button';edit.onclick=()=>editReportBreak(a.id,i);place.append(edit);breaks.append(tr);});
  $('reportBreakTotal').textContent='休憩合計 '+reportDuration(m.rest);
- $('reportMemo').textContent=displayText(meta.memo);renderReportObservations(a);
+ $('reportMemo').textContent=displayText(meta.memo);renderReportObservations(a);renderReportStretch(a);
  $('reportHours').value=String(reportHours);renderReportBands(a);renderPlaceReport(a);updateReportMode();addressSyncUI();
 }
 function renderReportBands(a=selectedReport()){if(!a)return;const rows=$('reportBands');rows.replaceChildren();const bins=reportBins(a,reportHours);const m=reportMetrics(a),z=fareStats(a);
@@ -896,7 +920,7 @@ function openReportTrip(shiftId,tripId){const found=findFareTrip(shiftId,tripId)
 $('reportTripClose').onclick=()=>$('reportTripDialog').close();
 $('reportTripForm').onsubmit=e=>{e.preventDefault();if(!reportTripTarget)return;const p=$('reportPassengers').value.trim().normalize('NFKC');if(p!==''&&(!/^\d+$/.test(p)||Number(p)>99)){$('reportTripError').textContent='人数は0〜99の整数を入力してください。';return;}const {shiftId,tripId}=reportTripTarget;const extra={pickupPlace:$('reportPickupPlace').value.trim().slice(0,120),dropoffPlace:$('reportDropoffPlace').value.trim().slice(0,120),passengers:p,payment:$('reportPayment').value.trim().slice(0,50)};if(changeReportShift(shiftId,a=>({...a,trips:tripsOf(a).map(t=>t.id===tripId?{...t,reportExtra:extra}:t)}))){$('reportTripDialog').close();reportTripTarget=null;}else $('reportTripError').textContent='保存できませんでした。';};
 function editReportBreak(id,i){const a=closedShifts().find(x=>x.id===id);const b=restIntervals(a)[i];if(!b)return;const v=prompt('休憩場所（任意）',reportText(b.place));if(v===null)return;changeReportShift(id,x=>({...x,breaks:restIntervals(x).map((b,j)=>j===i?{...b,place:v.trim().slice(0,120)}:b)}));}
-function reportCsvRows(a){const z=fareStats(a),m=reportMetrics(a),r=[['乗務日報（個人用）',...csvFields(a.start,a.start).slice(0,2)],['出庫日',...csvFields(a.start,a.start).slice(0,2)],['出庫時刻',csvDateTime(a.start)[1]],['帰庫日',...csvFields(a.end,a.start).slice(0,2)],['帰庫時刻',csvDateTime(a.end)[1]],['曜日の基準','出庫日の曜日（深夜0時以降も同じ）'],['営収（税込）',z.total],['運賃（内訳あり分）',z.base],['迎車料金',z.pickup],['高速道路代（入力済み）',z.toll],['支払総額（記録済み）',z.paid],['完了乗車',z.count],['未入力件数',z.missing],['旧記録・内訳不明件数',z.legacy],['拘束時間',reportDuration(m.elapsed)],['休憩時間',reportDuration(m.rest)],['休憩を除く時間',reportDuration(m.work)],['全走行距離 km',reportKm(a)??''],['時間当たり営収',reportHourlyRate(z.total,m.work)??''],['天候',a.settings?.weather??''],['区分',a.settings?.dayType??'']];const meta=reportMeta(a);for(const [key,label] of REPORT_FIELDS)r.push([label,reportText(meta[key])]);r.push(['住所変換','番地候補（街区レベル位置参照情報 国土交通省 2025年版・加工）／町丁目推定（国土地理院）／未変換はGPS座標'],[],['番号','乗車日','乗車曜日','乗車時刻','乗車地点','降車日','降車曜日','降車時刻','降車地点','営業方法','人数','支払方法','運賃（迎車除く）','迎車料金','営収','高速道路代','支払総額','入力状態']);completedReportTrips(a).forEach((t,i)=>r.push([i+1,...csvFields(t.pickup?.time,a.start),safePlace(t,'pickup'),...csvFields(t.dropoff.time,a.start),safePlace(t,'dropoff'),t.method,t.reportExtra?.passengers??'',t.reportExtra?.payment??'',hasFeeBreakdown(t)?t.fare-t.pickupFee:'',hasFeeBreakdown(t)?t.pickupFee:'',t.fare??'',hasFeeBreakdown(t)?t.toll:'',hasFeeBreakdown(t)?t.fare+t.toll:'',hasFeeBreakdown(t)?'入力済み':validFare(t.fare)?'旧記録・内訳不明':'未入力']));r.push([],['休憩開始日','休憩開始曜日','休憩開始時刻','休憩終了日','休憩終了曜日','休憩終了時刻','休憩時間','場所']);for(const b of restIntervals(a))r.push([...csvFields(b.start,a.start),...csvFields(b.end,a.start),reportDuration(restDuration(b.start,b.end)),reportText(b.place)]);r.push([],['時間帯','営収','乗車回数','未入力件数','休憩を除く時間','時間当たり営収']);for(const b of reportBins(a,reportHours))r.push([b.label,b.total,b.count,b.missing,reportDuration(b.work),b.rate??'']);return appendObservationCsv(r,a);}
+function reportCsvRows(a){const z=fareStats(a),m=reportMetrics(a),r=[['乗務日報（個人用）',...csvFields(a.start,a.start).slice(0,2)],['出庫日',...csvFields(a.start,a.start).slice(0,2)],['出庫時刻',csvDateTime(a.start)[1]],['帰庫日',...csvFields(a.end,a.start).slice(0,2)],['帰庫時刻',csvDateTime(a.end)[1]],['曜日の基準','出庫日の曜日（深夜0時以降も同じ）'],['営収（税込）',z.total],['運賃（内訳あり分）',z.base],['迎車料金',z.pickup],['高速道路代（入力済み）',z.toll],['支払総額（記録済み）',z.paid],['完了乗車',z.count],['未入力件数',z.missing],['旧記録・内訳不明件数',z.legacy],['拘束時間',reportDuration(m.elapsed)],['休憩時間',reportDuration(m.rest)],['休憩を除く時間',reportDuration(m.work)],['全走行距離 km',reportKm(a)??''],['時間当たり営収',reportHourlyRate(z.total,m.work)??''],['天候',a.settings?.weather??''],['区分',a.settings?.dayType??'']];const meta=reportMeta(a);for(const [key,label] of REPORT_FIELDS)r.push([label,reportText(meta[key])]);r.push(['住所変換','番地候補（街区レベル位置参照情報 国土交通省 2025年版・加工）／町丁目推定（国土地理院）／未変換はGPS座標'],[],['番号','乗車日','乗車曜日','乗車時刻','乗車地点','降車日','降車曜日','降車時刻','降車地点','営業方法','人数','支払方法','運賃（迎車除く）','迎車料金','営収','高速道路代','支払総額','入力状態']);completedReportTrips(a).forEach((t,i)=>r.push([i+1,...csvFields(t.pickup?.time,a.start),safePlace(t,'pickup'),...csvFields(t.dropoff.time,a.start),safePlace(t,'dropoff'),t.method,t.reportExtra?.passengers??'',t.reportExtra?.payment??'',hasFeeBreakdown(t)?t.fare-t.pickupFee:'',hasFeeBreakdown(t)?t.pickupFee:'',t.fare??'',hasFeeBreakdown(t)?t.toll:'',hasFeeBreakdown(t)?t.fare+t.toll:'',hasFeeBreakdown(t)?'入力済み':validFare(t.fare)?'旧記録・内訳不明':'未入力']));r.push([],['休憩開始日','休憩開始曜日','休憩開始時刻','休憩終了日','休憩終了曜日','休憩終了時刻','休憩時間','場所']);for(const b of restIntervals(a))r.push([...csvFields(b.start,a.start),...csvFields(b.end,a.start),reportDuration(restDuration(b.start,b.end)),reportText(b.place)]);r.push([],['時間帯','営収','乗車回数','未入力件数','休憩を除く時間','時間当たり営収']);for(const b of reportBins(a,reportHours))r.push([b.label,b.total,b.count,b.missing,reportDuration(b.work),b.rate??'']);appendStretchCsv(r,a);return appendObservationCsv(r,a);}
 function reportCsvEscape(v){let t=String(v??'');if(typeof v==='string'&&/^\s*[=+\-@\t\r\n]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"';}
 $('reportCSV').onclick=()=>{const a=selectedReport();if(!a)return;const suffix=reportMode==='main'?'report':reportMode==='hand'?'hand_report':'go_report';const rows=reportMode==='main'?reportCsvRows(a):placeReportCsvRows(a,reportMode);download('hido_'+suffix+'_'+localDay(new Date(a.start))+'.csv','\ufeff'+rows.map(r=>r.map(reportCsvEscape).join(',')).join('\r\n'),'text/csv;charset=utf-8');};
 $('reportPrint').onclick=()=>{const a=selectedReport();if(!a)return;if(typeof window.print==='function'){try{window.print();}catch(e){alert('印刷画面を開けませんでした。CSV保存をご利用ください。');}}else alert('この環境は印刷に対応していません。CSV保存をご利用ください。');};
@@ -910,7 +934,7 @@ function allObservations(){return allShifts().flatMap(a=>observationsOf(a).map(o
 function canSightRecord(){return !!activeShift&&!busy&&!tripBusy&&storageOK&&shiftStorageOK;}
 function canEmptyRecord(){return !!activeShift&&phase()==='empty'&&restStart(activeShift)===null&&!busy&&!tripBusy&&storageOK&&shiftStorageOK;}
 function linkedRecords(a){const ids=new Set([...tripsOf(a),...(a.currentTrip?[a.currentTrip]:[])].filter(t=>t.method==='GO'&&t.received).map(t=>t.id));return records.filter(r=>r.shiftId===a.id||(!r.shiftId&&ids.has(r.id)));}
-function canCancelDeparture(){const a=activeShift;return !!a&&!a.currentTrip&&!tripsOf(a).length&&!restIntervals(a).length&&restStart(a)===null&&!observationsOf(a).length&&!linkedRecords(a).length&&!records.some(r=>!r.shiftId&&Date.parse(r.time)>=Date.parse(a.start)&&Date.parse(r.time)<=Date.now());}
+function canCancelDeparture(){const a=activeShift;return !!a&&!a.currentTrip&&!tripsOf(a).length&&!restIntervals(a).length&&restStart(a)===null&&!observationsOf(a).length&&!stretchRecordsOf(a).some(Boolean)&&!linkedRecords(a).length&&!records.some(r=>!r.shiftId&&Date.parse(r.time)>=Date.parse(a.start)&&Date.parse(r.time)<=Date.now());}
 function updateExtraUI(){
  const a=activeShift,visible=!!a&&phase()==='empty'&&restStart(a)===null;
  $('emptyActions').classList.toggle('hidden',!visible);
@@ -930,7 +954,7 @@ $('cancelDeparture').onclick=cancelDeparture;$('cancelDepartureHome').onclick=ca
 $('deleteReport').onclick=()=>{
  if(busy||tripBusy)return;const a=selectedReport();if(!a)return;
  const linked=linkedRecords(a),z=fareStats(a);
- if(!confirm(fmt(a.start)+' の乗務日報を削除しますか？\n完了乗車 '+z.count+'件、営収 '+yen(z.total)+'、紐づくGO地点 '+linked.length+'件、休憩・メモ・手上げ発見を削除します。\n他の乗務、イベント、紐づき不明の旧GO地点は残します。'))return;
+ if(!confirm(fmt(a.start)+' の乗務日報を削除しますか？\n完了乗車 '+z.count+'件、営収 '+yen(z.total)+'、紐づくGO地点 '+linked.length+'件、休憩・車外ストレッチ・営業メモ・手上げ発見を削除します。\n他の乗務、イベント、紐づき不明の旧GO地点は残します。'))return;
  if(!confirm('この乗務を完全に削除します。元には戻せません。よろしいですか？'))return;
  const ids=new Set(linked.map(r=>r.id));stopAddressLookup();
  if(saveAll(records.filter(r=>!ids.has(r.id)),activeShift,shiftHistory.filter(x=>x.id!==a.id))){
@@ -974,13 +998,13 @@ function modifyObservation(shiftId,id,fn){
  if(!saveAll(records,live?next:activeShift,live?shiftHistory:shiftHistory.map(x=>x.id===a.id?next:x)))return false;
  clearTripMarker();updateShiftUI();render();return true;
 }
-function renderObservations(){
- const all=allObservations(),kind=$('observationFilter').value||'all',host=$('observationHistory');host.replaceChildren();
- const items=all.filter(x=>kind==='all'||x.o.kind===kind);
- $('observationTotal').textContent='手上げ発見 '+all.filter(x=>x.o.kind==='sighting').length+'件 ／ 営業メモ '+all.filter(x=>x.o.kind==='memo').length+'件';
+function renderObservationCards(host,items){
+ host.replaceChildren();
  if(!items.length)host.append(node('p','記録はありません。','sub'));
  for(const {shift,o} of items){
-  const card=node('div',undefined,'obs-card');card.append(node('strong',observationLabel(o)+' ／ '+fmt(o.time)),node('p',observationPlace(o),'sub'));
+  const card=node('div',undefined,'obs-card');
+  const f=csvFields(o.time,shift.start);
+  card.append(node('strong',observationLabel(o)+' ／ '+f[0]+' '+f[2]),node('p','営業日 '+csvDateTime(shift.start)[0]+'（'+f[1]+'）','memo-time'),node('p',observationPlace(o),'sub'));
   if(o.text)card.append(node('p',o.text,'obs-text'));
   if(o.pos)card.append(node('small','GPS精度 約'+Math.round(o.pos.accuracy)+'m','sub'));
   const actions=node('div',undefined,'row');
@@ -989,22 +1013,51 @@ function renderObservations(){
    if(busy||tripBusy)return;
    const place=prompt('場所（任意・空欄でGPSの表示に戻す）',o.place||o.address||'');if(place===null)return;
    const memo=prompt('メモ（任意）',o.text||'');if(memo===null)return;
+   if(o.kind==='memo'&&!memo.trim()){alert('営業メモは空欄にできません。削除する場合は削除ボタンを使ってください。');return;}
    modifyObservation(shift.id,o.id,x=>({...x,place:place.trim().slice(0,120),text:memo.trim().slice(0,1000)}));
   };const del=node('button','削除','btn danger');del.onclick=()=>{if(confirm(observationLabel(o)+'を削除しますか？'))modifyObservation(shift.id,o.id,()=>null);};actions.append(edit,del);card.append(actions);host.append(card);
  }
- const h=Array(24).fill(0);all.filter(x=>x.o.kind==='sighting').forEach(x=>h[new Date(x.o.time).getHours()]++);
- bars('sightingHours',h.map((_,i)=>pad(i)+'時'),h);
 }
-$('observationFilter').onchange=renderObservations;
-$('observationCSV').onclick=()=>{const rows=[['乗務出庫日','乗務出庫曜日','乗務出庫時刻','種別','日付','曜日','時刻','場所','緯度','経度','GPS精度m','メモ'],...allObservations().map(({shift,o})=>[...csvFields(shift.start,shift.start),observationLabel(o),...csvFields(o.time,shift.start),observationPlace(o),o.pos?.lat??'',o.pos?.lng??'',o.pos?.accuracy??'',o.text??''])];download('hido_observations_'+localDay(new Date())+'.csv','\ufeff'+rows.map(r=>r.map(reportCsvEscape).join(',')).join('\r\n'),'text/csv;charset=utf-8');};
+function selectedMemos(){
+ const date=$('memoDate').value,day=$('memoWeekday').value||'all';
+ return allObservations().filter(({shift,o})=>o.kind==='memo'&&(!date||csvDateTime(shift.start)[0]===date)&&(day==='all'||csvFields(shift.start,shift.start)[1]===day));
+}
+function renderMemos(){
+ const items=selectedMemos(),total=allObservations().filter(x=>x.o.kind==='memo').length;
+ $('memoCount').textContent='表示 '+items.length+'件 ／ 全 '+total+'件';
+ $('memoCSV').disabled=!items.length||!storageOK||!shiftStorageOK;
+ renderObservationCards($('memoHistory'),items);
+}
+let memoBackTab='history';
+function openMemoPage(back,date=''){
+ memoBackTab=back;$('memoDate').value=date;$('memoWeekday').value='all';renderMemos();showTab('memoPage');
+}
+$('openMemoHistory').onclick=()=>openMemoPage('history');
+$('openMemoRecord').onclick=()=>openMemoPage('home');
+$('openMemoReport').onclick=()=>{const a=selectedReport();if(a)openMemoPage('report',csvDateTime(a.start)[0]);};
+$('memoBack').onclick=()=>{showTab(memoBackTab);if(memoBackTab==='report'&&selectedReport()){renderReport();startAddressLookup();}};
+$('memoDate').onchange=$('memoWeekday').onchange=renderMemos;
+$('memoReset').onclick=()=>{$('memoDate').value='';$('memoWeekday').value='all';renderMemos();};
+function observationCsvRows(items){
+ return [['日付','曜日','時刻','営業日（出庫日）','種別','営業状態','住所・場所','緯度','経度','GPS精度m','メモ'],...items.slice().sort((x,y)=>Date.parse(x.o.time)-Date.parse(y.o.time)).map(({shift,o})=>[...csvFields(o.time,shift.start),csvDateTime(shift.start)[0],observationLabel(o),o.status??'',o.place?.trim()||(o.address?o.address+'（番地候補）':''),o.pos?.lat??'',o.pos?.lng??'',o.pos?.accuracy??'',o.text??''])];
+}
+function saveObservationCsv(name,items){if(!storageOK||!shiftStorageOK)return;download(name,'\ufeff'+observationCsvRows(items).map(r=>r.map(reportCsvEscape).join(',')).join('\r\n'),'text/csv;charset=utf-8');}
+$('memoCSV').onclick=()=>saveObservationCsv('hido_memo_'+($('memoDate').value||'all_'+localDay(new Date()))+'.csv',selectedMemos());
+$('observationCSV').onclick=()=>saveObservationCsv('hido_sightings_'+localDay(new Date())+'.csv',allObservations().filter(x=>x.o.kind==='sighting'));
+function renderObservations(){
+ const items=allObservations().filter(x=>x.o.kind==='sighting');
+ $('observationTotal').textContent='手上げ発見 '+items.length+'件';
+ renderObservationCards($('observationHistory'),items);renderMemos();
+ const h=Array(24).fill(0);items.forEach(x=>h[new Date(x.o.time).getHours()]++);bars('sightingHours',h.map((_,i)=>pad(i)+'時'),h);
+}
 function renderReportObservations(a){
  const host=$('reportObservations');host.replaceChildren();
- const list=observationsOf(a).slice().sort((x,y)=>Date.parse(x.time)-Date.parse(y.time));
+ const list=observationsOf(a).filter(o=>o.kind==='sighting').sort((x,y)=>Date.parse(x.time)-Date.parse(y.time));
  if(!list.length){host.append(node('p','記録なし','report-note'));return;}
- host.append(node('p','手上げ発見 '+list.filter(o=>o.kind==='sighting').length+'件 ／ 営業メモ '+list.filter(o=>o.kind==='memo').length+'件','report-total-line'));
+ host.append(node('p','手上げ発見 '+list.length+'件','report-total-line'));
  for(const o of list){const row=node('div',undefined,'report-observation');row.append(node('strong',reportClock(o.time,a.start)+'　'+observationLabel(o)),node('p',observationPlace(o)));if(o.text)row.append(node('p',o.text,'obs-text'));host.append(row);}
 }
-function appendObservationCsv(r,a){r.push([],['手上げ発見・営業メモ'],['日付','曜日','時刻','種別','場所','緯度','経度','GPS精度m','メモ']);for(const o of observationsOf(a))r.push([...csvFields(o.time,a.start),observationLabel(o),observationPlace(o),o.pos?.lat??'',o.pos?.lng??'',o.pos?.accuracy??'',o.text??'']);return r;}
+function appendObservationCsv(r,a){r.push([],['手上げ発見'],['日付','曜日','時刻','種別','場所','緯度','経度','GPS精度m','メモ']);for(const o of observationsOf(a).filter(o=>o.kind==='sighting'))r.push([...csvFields(o.time,a.start),observationLabel(o),observationPlace(o),o.pos?.lat??'',o.pos?.lng??'',o.pos?.accuracy??'',o.text??'']);return r;}
 function extraMapPoints(){return allObservations().filter(x=>x.o.pos).map(x=>({...x.o.pos,o:x.o}));}
 function addObservationMarkers(){if(!layer||filterActive)return;const mode=$('pointMode').value||'all';if(mode==='go')return;for(const {o} of extraMapPoints().filter(x=>mode==='all'||x.o.kind===mode)){
  const p=node('div');p.append(node('strong',observationLabel(o)+' '+fmt(o.time)),node('div',observationPlace(o)));if(o.text)p.append(node('div',o.text));L.circleMarker([o.pos.lat,o.pos.lng],{radius:8,color:'#fff',weight:2,fillColor:o.kind==='sighting'?'#f09d47':'#a388dc',fillOpacity:.95}).bindPopup(p).addTo(layer);
@@ -1319,6 +1372,52 @@ function placeReportCsvRows(a,mode){
  const rows=placeReportRows(a,mode);
  return [[placeReportTitle(mode),...csvFields(a.start,a.start).slice(0,2)],['出庫日',...csvFields(a.start,a.start).slice(0,2)],['出庫時刻',csvDateTime(a.start)[1]],['帰庫日',...csvFields(a.end,a.start).slice(0,2)],['帰庫時刻',csvDateTime(a.end)[1]],['曜日の基準','出庫日の曜日（深夜0時以降も同じ）'],...placeReportCounts(rows,mode),[],['番号','日付','曜日','時刻','種別','結果・営業状態','地点','記録方法','緯度','経度','GPS精度m','メモ'],...rows.map((r,i)=>[i+1,...csvFields(r.time,a.start),r.label,r.result,placeReportAddress(r),r.source,r.pos?.lat??'',r.pos?.lng??'',r.pos?.accuracy??'',r.memo])];
 }
+
+
+// 車外ストレッチの実施時刻は乗務の一部として保存。休憩時間は変更しない。
+function validStretchRecords(v){return v===undefined||(Array.isArray(v)&&v.length===2&&v.every(t=>t===null||(typeof t==='string'&&Number.isFinite(Date.parse(t)))));}
+function stretchRecordsOf(a){return Array.isArray(a?.stretchRecords)?a.stretchRecords:[null,null];}
+function stretchWindow(a){
+ const ms=Date.parse(a?.start);if(!Number.isFinite(ms))return null;
+ const jst=new Date(ms+9*3600000),mid=Date.UTC(jst.getUTCFullYear(),jst.getUTCMonth(),jst.getUTCDate())-9*3600000;
+ const base=ms>=mid+5*3600000?mid+86400000:mid;
+ return [base+3600000,base+5*3600000];
+}
+function stretchInWindow(a,t){const w=stretchWindow(a),n=Date.parse(t);return !!w&&Number.isFinite(n)&&n>=Math.max(w[0],Date.parse(a.start))&&n<w[1]&&(!a.end||n<=Date.parse(a.end));}
+function stretchCount(a){return stretchRecordsOf(a).filter(t=>stretchInWindow(a,t)).length;}
+function updateStretchUI(now=Date.now()){
+ const a=activeShift,w=stretchWindow(a),count=stretchCount(a);
+ $('stretchCount').textContent=count+' / 2 回';
+ let label=!w?'':count===2?'✓ 対象時間内に2回記録済み':now<w[0]?'対象時間前：深夜1時から実施':now<w[1]?'対象時間中：残り '+(2-count)+' 回':'対象時間終了：未記録 '+(2-count)+' 回';
+ $('stretchNotice').textContent=label;
+ stretchRecordsOf(a).forEach((t,i)=>{
+  const btn=$('stretch'+(i+1)),ok=stretchInWindow(a,t);
+  btn.classList.toggle('done',ok);btn.classList.toggle('outside',!!t&&!ok);
+  btn.textContent=(ok?'✓ ':t?'△ ':'')+'車外ストレッチ '+(i+1)+'回目';
+  btn.append(node('small',t?(ok?'実施済み ':'時間外 ') + reportClock(t,a.start):'未実施'));
+  btn.disabled=!a||!storageOK||!shiftStorageOK||busy||tripBusy||!!a?.currentTrip;
+ });
+}
+function recordStretch(i){
+ const a=activeShift;if(!a||busy||tripBusy||a.currentTrip||!storageOK||!shiftStorageOK)return;
+ const slots=stretchRecordsOf(a).slice(),old=slots[i];
+ if(old){if(!confirm('車外ストレッチ '+(i+1)+'回目の記録を取り消しますか？'))return;slots[i]=null;}
+ else{
+  const t=new Date().toISOString(),valid=stretchInWindow(a,t);
+  if(!valid){alert('対象時間外です。対象時間内に実施してから記録してください。');return;}
+  if(!confirm('安全な場所に停車して、車外ストレッチ '+(i+1)+'回目を実施しましたか？'))return;
+  slots[i]=t;
+ }
+ if(saveShift({...a,stretchRecords:slots},shiftHistory)){updateShiftUI();render();}
+}
+$('stretch1').onclick=()=>recordStretch(0);$('stretch2').onclick=()=>recordStretch(1);
+function stretchReturnWarning(a){const w=stretchWindow(a),n=stretchCount(a);return w&&Date.now()>=w[0]&&n<2?'\n車外ストレッチは対象時間内 '+n+'/2回の記録です。':'';}
+function stretchReportState(a){return a.stretchRecords===undefined?'未記録（旧版または記録なし）':'対象時間内 '+stretchCount(a)+' / 2 回';}
+function renderReportStretch(a){
+ const host=$('reportStretch');host.replaceChildren();host.append(node('strong',stretchReportState(a)));
+ stretchRecordsOf(a).forEach((t,i)=>host.append(node('p',(i+1)+'回目：'+(t?reportClock(t,a.start)+(stretchInWindow(a,t)?' 実施済み':' 時間外'):'未記録'))));
+}
+function appendStretchCsv(r,a){r.push([],['車外ストレッチ',stretchReportState(a)],['回数','日付','曜日','時刻','状態']);stretchRecordsOf(a).forEach((t,i)=>r.push([i+1,...(t?csvFields(t,a.start):['','','']),t?(stretchInWindow(a,t)?'実施済み':'時間外'):'未記録']));return r;}
 
 // 日付切替・カウントダウンは端末の時刻に従う。
 setInterval(()=>{if(!document.hidden&&!$('eventPage').classList.contains('hidden')&&!$('eventDialog').open&&!$('eventImportDialog').open){renderEvents();refreshEventFeed();}},60000);
