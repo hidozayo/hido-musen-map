@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-31T19:03:14+09:00",
-  "from": "2026-12-31",
-  "through": "2027-01-03",
+  "generatedAt": "2027-01-01T05:55:10+09:00",
+  "from": "2027-01-01",
+  "through": "2027-01-04",
   "sources": [
     {
       "venue": "東京ドーム",
@@ -14,13 +14,13 @@
       "venue": "日本武道館",
       "url": "https://www.nipponbudokan.or.jp/event/",
       "status": "ok",
-      "count": 4
+      "count": 5
     },
     {
       "venue": "有明アリーナ",
       "url": "https://ariake-arena.tokyo/event/",
       "status": "ok",
-      "count": 1
+      "count": 0
     },
     {
       "venue": "東京ガーデンシアター",
@@ -38,7 +38,7 @@
       "venue": "東京ビッグサイト",
       "url": "https://www.bigsight.jp/visitor/event/",
       "status": "partial",
-      "count": 1
+      "count": 0
     },
     {
       "venue": "神宮球場",
@@ -55,82 +55,17 @@
     {
       "venue": "東京国際フォーラム",
       "url": "https://www.t-i-forum.co.jp/visitors/event/",
-      "status": "partial",
-      "count": 1
+      "status": "ok",
+      "count": 0
     },
     {
       "venue": "国立競技場",
       "url": "https://jns-e.com/calendar/",
-      "status": "partial",
+      "status": "ok",
       "count": 0
     }
   ],
   "events": [
-    {
-      "id": "auto-54cff56b2b4c297b9798091b",
-      "date": "2026-12-31",
-      "venue": "東京ビッグサイト",
-      "name": "コミックマーケット109",
-      "start": "10:30",
-      "minutes": 330,
-      "category": "展示会",
-      "endKind": "公式終了予定",
-      "url": "https://www.bigsight.jp/visitor/event/",
-      "checked": "2026-12-31",
-      "cancelled": false
-    },
-    {
-      "id": "auto-b8548e5ed915da2da7a7988c",
-      "date": "2026-12-31",
-      "venue": "有明アリーナ",
-      "name": "第10回 ももいろ歌合戦",
-      "start": "13:00",
-      "minutes": 150,
-      "category": "コンサート",
-      "endKind": "推定",
-      "url": "https://ariake-arena.tokyo/event/",
-      "checked": "2026-12-31",
-      "cancelled": false
-    },
-    {
-      "id": "auto-1c33147be18b127ccc07bae0",
-      "date": "2026-12-31",
-      "venue": "日本武道館",
-      "name": "布袋寅泰",
-      "start": "16:00",
-      "minutes": 150,
-      "category": "イベント",
-      "endKind": "推定",
-      "url": "https://www.nipponbudokan.or.jp/event/",
-      "checked": "2026-12-31",
-      "cancelled": false
-    },
-    {
-      "id": "auto-a915cb9d2c7a7f43802dcdd1",
-      "date": "2026-12-31",
-      "venue": "東京ドーム",
-      "name": "COUNTDOWN CONCERT 2026-2027 STARTO to WORLD",
-      "start": "21:45",
-      "minutes": 150,
-      "category": "コンサート",
-      "endKind": "推定",
-      "url": "https://www.tokyo-dome.co.jp/dome/event?date=2026-12",
-      "checked": "2026-12-31",
-      "cancelled": false
-    },
-    {
-      "id": "auto-b67e5026f7b7b5402d25a55c",
-      "date": "2026-12-31",
-      "venue": "東京国際フォーラム",
-      "name": "カウントダウン ミュージカルコンサート 2026-2027",
-      "start": "22:00",
-      "minutes": 150,
-      "category": "イベント",
-      "endKind": "推定",
-      "url": "https://www.t-i-forum.co.jp/visitors/event/detail.html?id=20261231_0623",
-      "checked": "2026-12-31",
-      "cancelled": false
-    },
     {
       "id": "auto-9373afc57a8b73d98595045c",
       "date": "2027-01-01",
@@ -141,7 +76,7 @@
       "category": "イベント",
       "endKind": "推定",
       "url": "https://www.nipponbudokan.or.jp/event/",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "cancelled": false
     },
     {
@@ -154,7 +89,7 @@
       "category": "コンサート",
       "endKind": "推定",
       "url": "https://www.tokyo-dome.co.jp/dome/event?date=2027-01",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "cancelled": false
     },
     {
@@ -167,7 +102,7 @@
       "category": "イベント",
       "endKind": "推定",
       "url": "https://www.nipponbudokan.or.jp/event/",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "cancelled": false
     },
     {
@@ -180,7 +115,7 @@
       "category": "スポーツ",
       "endKind": "推定",
       "url": "https://www.tokyo-dome.co.jp/dome/event?date=2027-01",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
       "cancelled": false
     },
     {
@@ -193,7 +128,46 @@
       "category": "イベント",
       "endKind": "推定",
       "url": "https://www.nipponbudokan.or.jp/event/",
-      "checked": "2026-12-31",
+      "checked": "2027-01-01",
+      "cancelled": false
+    },
+    {
+      "id": "auto-d430d6ed3691bde1be95f121",
+      "date": "2027-01-04",
+      "venue": "日本武道館",
+      "name": "香取慎吾×シソンヌ コントライブ「シゴンヌ」",
+      "start": "13:00",
+      "minutes": 150,
+      "category": "イベント",
+      "endKind": "推定",
+      "url": "https://www.nipponbudokan.or.jp/event/",
+      "checked": "2027-01-01",
+      "cancelled": false
+    },
+    {
+      "id": "auto-f73fc15b3d8155ca3a4a0453",
+      "date": "2027-01-04",
+      "venue": "東京ドーム",
+      "name": "闘魂55年 WRESTLE KINGDOM 21 in 東京ドーム",
+      "start": "16:30",
+      "minutes": 180,
+      "category": "スポーツ",
+      "endKind": "推定",
+      "url": "https://www.tokyo-dome.co.jp/dome/event?date=2027-01",
+      "checked": "2027-01-01",
+      "cancelled": false
+    },
+    {
+      "id": "auto-3bbbdfc46b3302681dda9593",
+      "date": "2027-01-04",
+      "venue": "日本武道館",
+      "name": "香取慎吾×シソンヌ コントライブ「シゴンヌ」",
+      "start": "17:00",
+      "minutes": 150,
+      "category": "イベント",
+      "endKind": "推定",
+      "url": "https://www.nipponbudokan.or.jp/event/",
+      "checked": "2027-01-01",
       "cancelled": false
     }
   ]
